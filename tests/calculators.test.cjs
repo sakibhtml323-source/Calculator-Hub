@@ -17,8 +17,8 @@ const close = (actual, expected, tolerance = 1e-6) =>
 test('catalog structure and unique routes', () => {
   assert.equal(catalog.length, 400);
   assert.equal(new Set(catalog.map(x => x.id)).size, 400);
-  assert.equal(new Set(catalog.map(x => x.slug)).size, 300);
-  assert.equal(new Set(catalog.map(x => x.category)).size, 30);
+  assert.equal(new Set(catalog.map(x => x.slug)).size, 400);
+  assert.equal(new Set(catalog.map(x => x.category)).size, 40);
   assert.ok(catalog.every(x => x.title && x.slug && x.category));
 });
 test('basic math and list input validation', () => {
@@ -179,7 +179,7 @@ test('corrected formulas reject invalid divisors and impossible ranges', () => {
 });
 
 
-test('all 200 calculators return usable result objects', () => {
+test('all 400 calculators return usable result objects', () => {
   const raw = {
     8:{aRaw:'1,2,3'},51:{aRaw:'2000-01-01',bRaw:'2026-01-01'},
     52:{aRaw:'2026-01-01',bRaw:'2026-01-11'},53:{aRaw:'2026-01-01',bRaw:'2026-01-11'},
@@ -214,7 +214,7 @@ test('all 200 calculators return usable result objects', () => {
     175:{a:10,b:10,c:80},177:{a:2,b:3,c:4},180:{a:100,b:2,c:50},
     183:{a:1,b:-3,c:2},184:{a:10,b:2},185:{a:2,b:3},187:{aRaw:'1,2',b:3},
     188:{aRaw:'1,0',b:0,c:2,d:10},191:{a:1000,b:200,c:4},194:{a:100,b:10,c:2},
-    197:{a:1,b:6},200:{a:200,b:1000,c:100},261:{a:1,b:1,c:.5},266:{a:1.96,b:.5,c:.05},267:{a:.5,b:.2,c:.1}
+    197:{a:1,b:6},200:{a:200,b:1000,c:100},358:{a:100,b:20,c:10},261:{a:1,b:1,c:.5},266:{a:1.96,b:.5,c:.05},267:{a:.5,b:.2,c:.1}
   };
   for(let id=1;id<=400;id++){
     const input={a:10,b:2,c:3,d:4,...(raw[id]||{}),...(overrides[id]||{})};
