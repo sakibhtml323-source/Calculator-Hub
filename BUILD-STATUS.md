@@ -3,16 +3,17 @@
 ## Current verified scope
 - Baseline registry: 200 calculators in 20 categories.
 - Unique route slugs include each stable registry ID.
-- Catalog integrity test page checks count, unique IDs/slugs, metadata, and category count.
+- Catalog integrity tests check count, unique IDs/slugs, metadata, and category count.
 - The app exposes a read-only catalog and calculation function for regression testing.
-- Form input parsing now preserves text/unit/list/date fields rather than attempting to coerce every field to a number.
+- Input parsing now preserves text, date, list, and unit fields by calculator ID rather than treating all form fields as numbers.
+- Binary, hexadecimal, and octal arithmetic now supports +, -, *, and integer division with strict digit validation and BigInt arithmetic.
 
 ## Selected regression coverage
-The browser test page includes known-answer checks for representative arithmetic, percentage, fraction, BMI, date validation, unit conversion, statistics, geometry, physics, electrical, digital, marketing, travel, cooking, and algebra calculations.
+Browser test page includes structural checks and selected known-answer tests across arithmetic, dates, unit conversion, statistics, GPA, geometry, physics, electrical, digital arithmetic, subnetting, marketing, travel, cooking, and matrix arithmetic.
 
 ## Important limitations
 - This is a selected regression suite, not exhaustive verification of all 200 formulas.
-- Several existing calculator formulas, labels, assumptions, and input models still require review. Passing selected tests must not be described as a 100% accuracy guarantee.
+- Existing formulas, labels, assumptions, and input models still need calculator-by-calculator review. No 100% accuracy guarantee is claimed.
 - The 10,000-tool target is not complete and must not be advertised as complete until 10,000 genuinely distinct calculators and their numerical tests exist.
 
 ## Next stages
