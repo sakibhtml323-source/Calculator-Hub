@@ -37,6 +37,16 @@ groups.push(
 ['Finance & Investing','CAGR Calculator|Dividend Yield Calculator|Earnings per Share Calculator|Price-to-Earnings Ratio Calculator|Return on Investment Calculator|Investment Payback Period Calculator|Future Value Calculator|Present Value Calculator|Real Return Calculator|Rule of 72 Calculator']
 );
 
+groups.push(['Environment & Climate','Carbon Emissions Calculator|Carbon Intensity Calculator|Water Footprint Calculator|Rainwater Harvesting Volume Calculator|Stormwater Runoff Calculator|Energy Intensity Calculator|Waste Diversion Rate Calculator|Recycling Rate Calculator|Waste per Capita Calculator|Carbon Offset Cost Calculator'],
+['Acoustics & Sound','Sound Wavelength Calculator|Sound Frequency Calculator|Sound Intensity Calculator|Sound Level Calculator|Echo Distance Calculator|Doppler Effect Calculator|Beat Frequency Calculator|Sound Pressure Level Calculator|Inverse Square Sound Calculator|Sound Transmission Loss Calculator'],
+['Optics & Photography','Lens F-Number Calculator|Exposure Value Calculator|Crop Factor Calculator|Pixel Density Calculator|Megapixel Calculator|Image Aspect Ratio Calculator|Print Size Calculator|Shutter Speed Reciprocal Calculator|Flash Guide Number Calculator|Hyperfocal Distance Calculator'],
+['Water & Hydrology','Water Flow Rate Calculator|Water Volume Calculator|Pipe Flow Velocity Calculator|Hydrostatic Pressure Calculator|Tank Fill Time Calculator|Water Bill Calculator|Pump Hydraulic Power Calculator|Rainfall Intensity Calculator|Water Hardness Calculator|Chlorine Dosage Calculator'],
+['Education & Study','Weighted Grade Calculator|GPA Calculator|Exam Percentage Calculator|Required Final Exam Score Calculator|Attendance Rate Calculator|Weekly Study Hours Calculator|Reading Speed Calculator|Class Average Calculator|Grade Gap Calculator|Monthly Study Hours Calculator'],
+['Project & Operations','Work Productivity Calculator|Task Duration Calculator|Resource Utilization Calculator|Schedule Variance Calculator|Cost Variance Calculator|Schedule Performance Index Calculator|Cost Performance Index Calculator|Break-Even Units Calculator|Worker Capacity Calculator|Service Level Calculator'],
+['Ecommerce & Retail','Store Conversion Rate Calculator|Average Order Value Calculator|Revenue per Visitor Calculator|Gross Margin Calculator|Discounted Price Calculator|Markup Price Calculator|Tax-Inclusive Price Calculator|Shipping Profit Calculator|Inventory Sell-Through Calculator|Order Return Rate Calculator'],
+['Personal Budgeting','Savings Rate Calculator|Expense Ratio Calculator|Debt-to-Income Ratio Calculator|Emergency Fund Months Calculator|Daily Spending Budget Calculator|Net Worth Calculator|Monthly Cash Flow Calculator|Sinking Fund Calculator|Budget Variance Calculator|Bill Split Calculator'],
+['Food & Nutrition','Recipe Scaling Calculator|Calories per Serving Calculator|Ingredient Cost Calculator|Baker Hydration Calculator|Macro Calories Calculator|Food Waste Rate Calculator|Price per 100g Calculator|Fahrenheit to Celsius Calculator|Baker Percentage Calculator|Cooking Yield Calculator'],
+['Electronics & Circuits','Ohms Law Voltage Calculator|Ohms Law Current Calculator|Ohms Law Resistance Calculator|Electrical Power Calculator|Series Resistance Calculator|Parallel Resistance Calculator|Electrical Charge Calculator|Capacitor Energy Calculator|RC Time Constant Calculator|Battery Energy Calculator']);
 const slugify = s => s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const categories = groups.map((g,i)=>({id:`cat-${i+1}`,name:g[0],slug:slugify(g[0]),description:`Practical ${g[0].toLowerCase()} tools with clear assumptions and instant results.`,items:g[1].split('|')}));
 const calculators=[]; categories.forEach((c,ci)=>c.items.forEach((title,j)=>calculators.push({id:ci*10+j+1,slug:`${slugify(title)}-${ci*10+j+1}`,title,category:c.name,categoryId:c.id,description:`Calculate ${title.replace(/ Calculator| Converter/,'').toLowerCase()} values using the inputs and method shown below.`,keywords:`${title} ${c.name} ${title.toLowerCase().replace(' calculator','')}`,formula:`${c.name} calculation; see the method and assumptions displayed with the result.`,categoryIndex:ci,itemIndex:j})));
@@ -77,6 +87,106 @@ fieldDefs.push(
 [['Initial investment value','Final value','Years'],['Annual dividend per share','Share price'],['Net income','Shares outstanding'],['Share price','Earnings per share'],['Net profit','Investment cost'],['Initial investment','Annual cash flow'],['Present value','Annual rate (%)','Years'],['Future value','Annual rate (%)','Years'],['Nominal return (%)','Inflation rate (%)'],['Annual interest rate (%)']]
 );
 
+fieldDefs.push(["Activity amount","Emission factor (kg/unit)"],
+["Emissions (kg CO2e)","Energy use (kWh)"],
+["Direct water use (L)","Indirect water use (L)"],
+["Rainfall (mm)","Roof area (m2)","Collection efficiency (%)"],
+["Rainfall (mm)","Catchment area (m2)","Runoff coefficient"],
+["Energy use (kWh)","Production output"],
+["Diverted waste (kg)","Total waste (kg)"],
+["Recycled waste (kg)","Total waste (kg)"],
+["Total waste (kg)","Population"],
+["Emissions (tonnes CO2e)","Offset cost per tonne"],
+["Sound speed (m/s)","Frequency (Hz)"],
+["Sound speed (m/s)","Wavelength (m)"],
+["Sound level (dB)","Reference intensity (W/m2)"],
+["Intensity (W/m2)","Reference intensity (W/m2)"],
+["Sound speed (m/s)","Echo time (seconds)"],
+["Source frequency (Hz)","Observer speed (m/s)","Source speed (m/s)"],
+["Frequency A (Hz)","Frequency B (Hz)"],
+["Sound pressure (Pa)","Reference pressure (Pa)"],
+["Source intensity","Initial distance (m)","New distance (m)"],
+["Incident intensity","Transmitted intensity"],
+["Focal length (mm)","Aperture diameter (mm)"],
+["F-number","Exposure time (seconds)"],
+["Focal length (mm)","Crop factor"],
+["Image width (pixels)","Image height (pixels)","Diagonal (inches)"],
+["Image width (pixels)","Image height (pixels)"],
+["Image width","Image height"],
+["Image width (pixels)","Print resolution (PPI)"],
+["Exposure time (seconds)"],
+["Guide number","Flash distance (m)"],
+["Focal length (mm)","F-number","Circle of confusion (mm)"],
+["Water volume (L)","Time (seconds)"],
+["Flow rate (L/s)","Time (seconds)"],
+["Flow rate (m3/s)","Pipe area (m2)"],
+["Water depth (m)"],
+["Tank volume (L)","Flow rate (L/min)"],
+["Water use (m3)","Price per m3"],
+["Flow rate (L/s)","Head (m)","Efficiency (%)"],
+["Rainfall (mm)","Duration (hours)"],
+["Calcium (mg/L)","Magnesium (mg/L)"],
+["Chlorine mass (g)","Water volume (L)"],
+["Grade A","Weight A (%)","Grade B","Weight B (%)"],
+["Total grade points","Total credits"],
+["Marks obtained","Total marks"],
+["Current grade (%)","Current course weight (%)","Target grade (%)","Final exam weight (%)"],
+["Days present","Total class days"],
+["Study hours per day","Study days per week"],
+["Words read","Reading time (minutes)"],
+["Total marks","Number of subjects"],
+["Target grade (%)","Current grade (%)"],
+["Study hours per day","Study days per week","Weeks per month"],
+["Units completed","Work hours"],
+["Total work units","Team productivity (units/hour)"],
+["Productive hours","Available hours"],
+["Earned schedule (days)","Planned schedule (days)"],
+["Earned value","Actual cost"],
+["Earned value","Planned value"],
+["Earned value","Actual cost"],
+["Fixed costs","Selling price per unit","Variable cost per unit"],
+["Total output","Number of workers"],
+["Orders fulfilled","Total orders"],
+["Orders","Store visitors"],
+["Total revenue","Number of orders"],
+["Total revenue","Unique visitors"],
+["Revenue","Cost of goods sold"],
+["Original price","Discount (%)"],
+["Unit cost","Markup (%)"],
+["Pre-tax price","Tax rate (%)"],
+["Shipping charged","Actual shipping cost"],
+["Units sold","Units available at start"],
+["Returned orders","Total orders"],
+["Amount saved","Gross income"],
+["Total expenses","Gross income"],
+["Monthly debt payments","Gross monthly income"],
+["Emergency savings","Monthly essential expenses"],
+["Monthly discretionary budget","Days in budget period"],
+["Total assets","Total liabilities"],
+["Monthly income","Monthly expenses"],
+["Savings target","Months to save"],
+["Actual spending","Budgeted spending"],
+["Total bill","Number of people"],
+["Desired servings","Original servings"],
+["Total recipe calories","Number of servings"],
+["Ingredient quantity","Cost per unit"],
+["Water weight (g)","Flour weight (g)"],
+["Protein (g)","Carbs (g)","Fat (g)"],
+["Wasted food (g)","Total food prepared (g)"],
+["Price","Weight (g)"],
+["Temperature (Fahrenheit)"],
+["Ingredient weight (g)","Flour weight (g)"],
+["Cooked weight (g)","Raw weight (g)"],
+["Current (A)","Resistance (ohms)"],
+["Voltage (V)","Resistance (ohms)"],
+["Voltage (V)","Current (A)"],
+["Voltage (V)","Current (A)"],
+["Resistance A (ohms)","Resistance B (ohms)"],
+["Resistance A (ohms)","Resistance B (ohms)"],
+["Current (A)","Time (seconds)"],
+["Capacitance (farads)","Voltage (V)"],
+["Resistance (ohms)","Capacitance (farads)"],
+["Battery voltage (V)","Capacity (Ah)"]);
 const money=(n)=>Number.isFinite(n)?Number(n.toFixed(6)):n;
 const nums=s=>{const parts=String(s).split(',');if(!parts.length||parts.some(x=>!x.trim()))throw Error('Enter a comma-separated list of numbers without empty items.');const values=parts.map(x=>Number(x.trim()));if(values.some(x=>!Number.isFinite(x)))throw Error('Every list item must be a valid finite number.');return values};
 const parseDate=s=>{const d=new Date(`${s}T00:00:00Z`);if(!/^\d{4}-\d{2}-\d{2}$/.test(s)||Number.isNaN(+d)||d.toISOString().slice(0,10)!==s)throw Error('Enter a valid date in YYYY-MM-DD format.');return d};
@@ -437,6 +547,17 @@ case 29: return [
   ()=>result(((1+a/100)/(1+b/100)-1)*100,'% real return'),
   ()=>{positive(a,'Annual interest rate');return result(72/a,'years to double')}
 ][i]();
+
+case 30:return [()=>result(a*b,'kg CO2e'),()=>{positive(b,'Energy use');return result(a/b,'kg CO2e/kWh')},()=>result(a+b,'L'),()=>result(a*b*c/100000,'m3 collected'),()=>result(a*b*c/1000,'m3 runoff'),()=>{positive(b,'Production output');return result(a/b,'kWh/unit')},()=>{positive(b,'Total waste');return result(a/b*100,'% diverted')},()=>{positive(b,'Total waste');return result(a/b*100,'% recycled')},()=>{positive(b,'Population');return result(a/b,'kg/person')},()=>result(a*b,'cost')][i]();
+case 31:return [()=>{positive(b,'Frequency');return result(a/b,'m')},()=>{positive(b,'Wavelength');return result(a/b,'Hz')},()=>result(b*Math.pow(10,a/10),'W/m2'),()=>{positive(b,'Reference intensity');positive(a,'Intensity');return result(10*Math.log10(a/b),'dB')},()=>result(a*b/2,'m'),()=>{if(a<=0||a<=c)throw Error('Source frequency must be positive and greater than source speed.');return result(a*(a+b)/(a-c),'Hz')},()=>result(Math.abs(a-b),'Hz'),()=>{positive(b,'Reference pressure');positive(a,'Sound pressure');return result(20*Math.log10(a/b),'dB SPL')},()=>{positive(c,'New distance');return result(a*Math.pow(b/c,2),'intensity')},()=>{positive(b,'Transmitted intensity');positive(a,'Incident intensity');return result(10*Math.log10(a/b),'dB')}][i]();
+case 32:return [()=>{positive(b,'Aperture diameter');return result(a/b,'f-number')},()=>{positive(b,'Exposure time');positive(a,'F-number');return result(Math.log2(a*a/b),'EV')},()=>result(a*b,'mm equivalent'),()=>{positive(c,'Diagonal');return result(Math.sqrt(a*a+b*b)/c,'PPI')},()=>result(a*b/1e6,'megapixels'),()=>{positive(b,'Image height');return result(a/b,'aspect ratio')},()=>{positive(b,'Print resolution');return result(a/b,'inches')},()=>{positive(a,'Exposure time');return result(1/a,'1/seconds')},()=>{positive(b,'Flash distance');return result(a/b,'f-number')},()=>{positive(b,'F-number');positive(c,'Circle of confusion');return result(a*a/(b*c)+a,'mm')}][i]();
+case 33:return [()=>{positive(b,'Time');return result(a/b,'L/s')},()=>result(a*b,'L'),()=>{positive(b,'Pipe area');return result(a/b,'m/s')},()=>result(1000*9.80665*a,'Pa'),()=>{positive(b,'Flow rate');return result(a/b,'minutes')},()=>result(a*b,'cost'),()=>{if(c<=0||c>100)throw Error('Efficiency must be greater than 0 and at most 100 percent.');return result(1000*9.80665*(a/1000)*b/(c/100),'W')},()=>{positive(b,'Duration');return result(a/b,'mm/hour')},()=>result(a*2.497+b*4.118,'mg/L as CaCO3'),()=>{positive(b,'Water volume');return result(a*1000/b,'mg/L')}][i]();
+case 34:return [()=>{if(b+d===0)throw Error('Total grade weight must not be zero.');return result((a*b+c*d)/(b+d),'%')},()=>{positive(b,'Total credits');return result(a/b,'GPA')},()=>{positive(b,'Total marks');return result(a/b*100,'%')},()=>{if(d<=0)throw Error('Final exam weight must be greater than zero.');return result((c-a*b/100)/(d/100),'% required')},()=>{positive(b,'Total class days');return result(a/b*100,'%')},()=>result(a*b,'hours/week'),()=>{positive(b,'Reading time');return result(a/b,'words/min')},()=>{positive(b,'Number of subjects');return result(a/b,'average marks')},()=>result(a-b,'percentage points'),()=>result(a*b*c,'hours/month')][i]();
+case 35:return [()=>{positive(b,'Work hours');return result(a/b,'units/hour')},()=>{positive(b,'Team productivity');return result(a/b,'hours')},()=>{positive(b,'Available hours');return result(a/b*100,'% utilization')},()=>result(a-b,'days variance'),()=>result(a-b,'cost variance'),()=>{positive(b,'Planned value');return result(a/b,'SPI')},()=>{positive(b,'Actual cost');return result(a/b,'CPI')},()=>{if(b<=c)throw Error('Selling price must exceed variable cost per unit.');return result(a/(b-c),'units')},()=>{positive(b,'Number of workers');return result(a/b,'units/worker')},()=>{positive(b,'Total orders');return result(a/b*100,'% service level')}][i]();
+case 36:return [()=>{positive(b,'Store visitors');return result(a/b*100,'%')},()=>{positive(b,'Number of orders');return result(a/b,'currency/order')},()=>{positive(b,'Unique visitors');return result(a/b,'currency/visitor')},()=>{if(a===0)throw Error('Revenue must not be zero.');return result((a-b)/a*100,'%')},()=>{if(b<0||b>100)throw Error('Discount must be from 0 to 100 percent.');return result(a*(1-b/100),'price')},()=>result(a*(1+b/100),'price'),()=>result(a*(1+b/100),'price including tax'),()=>result(a-b,'shipping profit'),()=>{positive(b,'Units available');return result(a/b*100,'% sell-through')},()=>{positive(b,'Total orders');return result(a/b*100,'% returns')}][i]();
+case 37:return [()=>{positive(b,'Gross income');return result(a/b*100,'% savings')},()=>{positive(b,'Gross income');return result(a/b*100,'% expenses')},()=>{positive(b,'Gross monthly income');return result(a/b*100,'% DTI')},()=>{positive(b,'Monthly essential expenses');return result(a/b,'months')},()=>{positive(b,'Days in budget period');return result(a/b,'per day')},()=>result(a-b,'net worth'),()=>result(a-b,'monthly cash flow'),()=>{positive(b,'Months to save');return result(a/b,'per month')},()=>result(a-b,'over/under budget'),()=>{if(!Number.isInteger(b)||b<=0)throw Error('Number of people must be a positive integer.');return result(a/b,'per person')}][i]();
+case 38:return [()=>{positive(b,'Original servings');return result(a/b,'scale factor')},()=>{positive(b,'Number of servings');return result(a/b,'kcal/serving')},()=>result(a*b,'ingredient cost'),()=>{positive(b,'Flour weight');return result(a/b*100,'% hydration')},()=>result(a*4+b*4+c*9,'kcal'),()=>{positive(b,'Total food prepared');return result(a/b*100,'% waste')},()=>{positive(b,'Weight');return result(a/b*100,'price/100g')},()=>result((a-32)*5/9,'°C'),()=>{positive(b,'Flour weight');return result(a/b*100,'% baker percentage')},()=>{positive(b,'Raw weight');return result(a/b*100,'% cooking yield')}][i]();
+case 39:return [()=>result(a*b,'V'),()=>{positive(b,'Resistance');return result(a/b,'A')},()=>{positive(b,'Current');return result(a/b,'ohms')},()=>result(a*b,'W'),()=>result(a+b,'ohms'),()=>{if(a<=0||b<=0)throw Error('Both resistances must be greater than zero.');return result(1/(1/a+1/b),'ohms')},()=>result(a*b,'coulombs'),()=>result(.5*a*b*b,'joules'),()=>result(a*b,'seconds'),()=>result(a*b,'Wh')][i]();
 default:throw Error('Unknown calculator.');}}
 function fact(n){if(!Number.isInteger(n)||n<0||n>170)throw Error('Enter an integer from 0 to 170.');let x=1;for(let i=2;i<=n;i++)x*=i;return x}
 function digital(x,y,base,op='+'){const patterns={2:/^[01]+$/,8:/^[0-7]+$/,16:/^[0-9a-f]+$/i};const parse=s=>{const t=String(s||'').trim();if(!patterns[base]?.test(t))throw Error('Enter a valid non-negative base-'+base+' integer.');return BigInt((base===16?'0x':base===8?'0o':'0b')+t)};const a=parse(x),b=parse(y);let value;if(op==='+')value=a+b;else if(op==='-')value=a-b;else if(op==='*')value=a*b;else if(op==='/'){if(b===0n)throw Error('Cannot divide by zero.');value=a/b}else throw Error('Choose +, -, *, or /. Integer division discards the remainder.');return {value:value.toString(base).toUpperCase(),unit:`base ${base} result`}}

@@ -15,8 +15,8 @@ const close = (actual, expected, tolerance = 1e-6) =>
   assert.ok(Math.abs(Number(actual) - expected) <= tolerance, String(actual) + ' != ' + expected);
 
 test('catalog structure and unique routes', () => {
-  assert.equal(catalog.length, 300);
-  assert.equal(new Set(catalog.map(x => x.id)).size, 300);
+  assert.equal(catalog.length, 400);
+  assert.equal(new Set(catalog.map(x => x.id)).size, 400);
   assert.equal(new Set(catalog.map(x => x.slug)).size, 300);
   assert.equal(new Set(catalog.map(x => x.category)).size, 30);
   assert.ok(catalog.every(x => x.title && x.slug && x.category));
@@ -216,7 +216,7 @@ test('all 200 calculators return usable result objects', () => {
     188:{aRaw:'1,0',b:0,c:2,d:10},191:{a:1000,b:200,c:4},194:{a:100,b:10,c:2},
     197:{a:1,b:6},200:{a:200,b:1000,c:100},261:{a:1,b:1,c:.5},266:{a:1.96,b:.5,c:.05},267:{a:.5,b:.2,c:.1}
   };
-  for(let id=1;id<=300;id++){
+  for(let id=1;id<=400;id++){
     const input={a:10,b:2,c:3,d:4,...(raw[id]||{}),...(overrides[id]||{})};
     const out=calc(id,input);
     assert.ok(out&&Object.prototype.hasOwnProperty.call(out,'value'),'Missing result for calculator '+id);
@@ -431,6 +431,17 @@ expectedByCategory.push(
 ]]
 );
 
+expectedByCategory.push(['Environment and climate',[[301,{"a":10,"b":2},20],[302,{"a":100,"b":50},2],[303,{"a":100,"b":50},150],[304,{"a":100,"b":10,"c":80},0.8],[305,{"a":100,"b":10,"c":0.5},0.5],[306,{"a":200,"b":10},20],[307,{"a":30,"b":100},30],[308,{"a":25,"b":100},25],[309,{"a":1000,"b":100},10],[310,{"a":2,"b":5},10]]],
+['Acoustics and sound',[[311,{"a":340,"b":170},2],[312,{"a":340,"b":2},170],[313,{"a":60,"b":1e-12},0.000001],[314,{"a":0.000001,"b":1e-12},60],[315,{"a":340,"b":2},340],[316,{"a":1000,"b":10,"c":20},1093.75],[317,{"a":440,"b":442},2],[318,{"a":0.2,"b":0.00002},80],[319,{"a":100,"b":1,"c":2},25],[320,{"a":100,"b":10},10]]],
+['Optics and photography',[[321,{"a":50,"b":25},2],[322,{"a":2,"b":0.01},8.643856],[323,{"a":50,"b":1.5},75],[324,{"a":6000,"b":4000,"c":10},721.110255],[325,{"a":6000,"b":4000},24],[326,{"a":6000,"b":4000},1.5],[327,{"a":6000,"b":300},20],[328,{"a":0.01},100],[329,{"a":36,"b":3},12],[330,{"a":50,"b":2,"c":0.03},41666.666667]]],
+['Water and hydrology',[[331,{"a":100,"b":20},5],[332,{"a":5,"b":20},100],[333,{"a":0.01,"b":0.005},2],[334,{"a":10},98066.5],[335,{"a":1000,"b":10},100],[336,{"a":20,"b":3},60],[337,{"a":10,"b":20,"c":80},1961.33],[338,{"a":50,"b":2},25],[339,{"a":10,"b":5},45.57],[340,{"a":1,"b":1000},1]]],
+['Education and study',[[341,{"a":80,"b":40,"c":90,"d":60},86],[342,{"a":45,"b":15},3],[343,{"a":45,"b":50},90],[344,{"a":80,"b":60,"c":85,"d":40},92.5],[345,{"a":45,"b":50},90],[346,{"a":2,"b":5},10],[347,{"a":600,"b":2},300],[348,{"a":450,"b":5},90],[349,{"a":85,"b":78},7],[350,{"a":2,"b":5,"c":4},40]]],
+['Project and operations',[[351,{"a":100,"b":5},20],[352,{"a":100,"b":20},5],[353,{"a":6,"b":8},75],[354,{"a":10,"b":12},-2],[355,{"a":1000,"b":900},100],[356,{"a":900,"b":1000},0.9],[357,{"a":900,"b":1000},0.9],[358,{"a":1000,"b":20,"c":10},100],[359,{"a":100,"b":5},20],[360,{"a":95,"b":100},95]]],
+['Ecommerce and retail',[[361,{"a":50,"b":1000},5],[362,{"a":5000,"b":100},50],[363,{"a":5000,"b":1000},5],[364,{"a":1000,"b":600},40],[365,{"a":100,"b":20},80],[366,{"a":100,"b":25},125],[367,{"a":100,"b":15},115],[368,{"a":10,"b":7},3],[369,{"a":30,"b":100},30],[370,{"a":5,"b":100},5]]],
+['Personal budgeting',[[371,{"a":500,"b":2500},20],[372,{"a":1500,"b":2500},60],[373,{"a":500,"b":2500},20],[374,{"a":6000,"b":2000},3],[375,{"a":900,"b":30},30],[376,{"a":100000,"b":40000},60000],[377,{"a":3000,"b":2500},500],[378,{"a":1200,"b":6},200],[379,{"a":1100,"b":1000},100],[380,{"a":1200,"b":4},300]]],
+['Food and nutrition',[[381,{"a":12,"b":4},3],[382,{"a":1800,"b":6},300],[383,{"a":2,"b":5},10],[384,{"a":75,"b":100},75],[385,{"a":20,"b":30,"c":10},290],[386,{"a":100,"b":1000},10],[387,{"a":5,"b":250},2],[388,{"a":212},100],[389,{"a":25,"b":100},25],[390,{"a":750,"b":1000},75]]],
+['Electronics and circuits',[[391,{"a":2,"b":10},20],[392,{"a":12,"b":6},2],[393,{"a":12,"b":2},6],[394,{"a":12,"b":2},24],[395,{"a":10,"b":20},30],[396,{"a":10,"b":10},5],[397,{"a":2,"b":10},20],[398,{"a":0.001,"b":12},0.072],[399,{"a":1000,"b":0.001},1],[400,{"a":12,"b":50},600]]]);
+
 for (const [category,cases] of expectedByCategory) {
   test('expected values: '+category, () => {
     for (const [id,input,expected] of cases) {
@@ -451,10 +462,10 @@ test('SEO routes and calculator page assets match the GitHub Pages root', () => 
   assert.match(page,/src="assets\/js\/app\.js"/);
   assert.doesNotMatch(page,/\.\.\/assets|\.\.\/calculators\.html|\.\.\/categories\.html/);
   const sitemap=fs.readFileSync('sitemap.xml','utf8');
-  assert.equal((sitemap.match(/<loc>/g)||[]).length,308);
+  assert.equal((sitemap.match(/<loc>/g)||[]).length,408);
   for(const item of catalog)assert.ok(sitemap.includes('calculator.html?calc='+item.slug),'Missing sitemap URL for '+item.id);
   const home=fs.readFileSync('index.html','utf8');
-  assert.match(home,/300 Free Online Calculators/);
+  assert.match(home,/400 Free Online Calculators/);
 });
 
 test('edge-case validation', () => {
