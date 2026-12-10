@@ -1,18 +1,18 @@
 # 10,000-calculator build status
 
 ## Current scope
-- 200 calculators in 20 categories; route slugs include stable registry IDs.
-- The calculation engine exposes a read-only catalog and test API.
-- Text, date, unit, and list fields are preserved by calculator ID.
-- Required blank fields and non-finite numeric results are rejected.
-- High-impact formula errors corrected across finance, salary, health, dates, construction, education, geometry, electrical, travel, cooking, agriculture, advanced mathematics, and lifestyle.
-- Binary, hexadecimal, and octal arithmetic supports +, -, *, and integer division with strict digit validation.
+- 200 calculators across 20 categories, with stable unique route slugs.
+- Testable catalog and calculation API.
+- Per-calculator parsing for text, date, unit, list, and pet-type fields.
+- Blank required fields and non-finite numeric results are rejected.
+- Formula fixes across finance, salary, health, dates, construction, education, geometry, electrical, travel, cooking, agriculture, advanced mathematics, and lifestyle.
+- Binary/hex/octal arithmetic supports +, -, *, and integer division.
 - IPv4 subnetting accepts CIDR prefixes and contiguous dotted masks.
-- Kitchen mass and volume units are separated; density-dependent g-to-ml conversions are rejected.
-- Polynomial derivatives and integrals use descending-power coefficients and entered integration bounds.
+- Kitchen mass and volume are separate; density-dependent conversions are rejected.
+- Added bounds checks for selected formulas and fixed polynomial derivative/integral logic.
 
-## Regression coverage
-Node's built-in test runner covers selected expected-value examples across many categories. A GitHub Actions workflow is intended to run the suite; CI execution is not yet confirmed.
+## Automated tests
+Node's built-in test runner covers selected expected-value and invalid-input cases. GitHub Actions workflow includes push, pull-request, and manual triggers. A workflow run has not yet been confirmed.
 
 ## Limitations
-This is not exhaustive verification of all 200 calculators. Each calculator still needs an individual formula, field, unit, boundary, and expected-result review. The 10,000-calculator target is not complete.
+This is not exhaustive verification of all 200 calculators. Each still needs its own formula, field, unit, boundary, and expected-result review. The 10,000-calculator target is not complete.
