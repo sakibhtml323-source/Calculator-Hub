@@ -47,6 +47,16 @@ groups.push(['Environment & Climate','Carbon Emissions Calculator|Carbon Intensi
 ['Personal Budgeting','Savings Rate Calculator|Expense Ratio Calculator|Debt-to-Income Ratio Calculator|Emergency Fund Months Calculator|Daily Spending Budget Calculator|Net Worth Calculator|Monthly Cash Flow Calculator|Sinking Fund Calculator|Budget Variance Calculator|Bill Split Calculator'],
 ['Food & Nutrition','Recipe Scaling Calculator|Calories per Serving Calculator|Ingredient Cost Calculator|Baker Hydration Calculator|Macro Calories Calculator|Food Waste Rate Calculator|Price per 100g Calculator|Fahrenheit to Celsius Calculator|Baker Percentage Calculator|Cooking Yield Calculator'],
 ['Electronics & Circuits','Ohms Law Voltage Calculator|Ohms Law Current Calculator|Ohms Law Resistance Calculator|Electrical Power Calculator|Series Resistance Calculator|Parallel Resistance Calculator|Electrical Charge Calculator|Capacitor Energy Calculator|RC Time Constant Calculator|Battery Energy Calculator']);
+groups.push(['Civil Engineering','Concrete Volume Calculator|Concrete Slab Volume Calculator|Concrete Bag Count Calculator|Rebar Weight Calculator|Slope Percentage Calculator|Slope Angle Calculator|Excavation Volume Calculator|Asphalt Quantity Calculator|Cantilever Beam Deflection Calculator|Retaining Wall Pressure Calculator'],
+['Human Resources','Employee Turnover Rate Calculator|Employee Retention Rate Calculator|Absenteeism Rate Calculator|Full-Time Equivalent Calculator|Overtime Pay Calculator|Cost per Hire Calculator|Offer Acceptance Rate Calculator|Revenue per Employee Calculator|Payroll to Revenue Ratio Calculator|Headcount Growth Calculator'],
+['Transportation','Fuel Economy Calculator|Fuel Consumption per 100km Calculator|Trip Fuel Cost Calculator|Travel Time Calculator|Average Travel Speed Calculator|Travel Distance Calculator|Passenger Load Factor Calculator|Vehicle Utilization Calculator|Braking Distance Calculator|Vehicle Trip Emissions Calculator'],
+['Insurance & Risk','Expected Claim Cost Calculator|Insurance Loss Ratio Calculator|Insurance Expense Ratio Calculator|Combined Ratio Calculator|Claim After Deductible Calculator|Coinsurance Payment Calculator|Insurer Claim Payout Calculator|Claim Frequency Calculator|Claim Severity Calculator|Premium per Coverage Calculator'],
+['Gardening & Landscaping','Topsoil Volume Calculator|Mulch Volume Calculator|Seed Quantity Calculator|Lawn Area Calculator|Plant Spacing Count Calculator|Fertilizer Quantity Calculator|Soil and Compost Blend Calculator|Irrigation Duration Calculator|Garden Fence Length Calculator|Paver Count Calculator'],
+['Data & Infrastructure','Data Transfer Time Calculator|Data Compression Ratio Calculator|Storage Growth Calculator|Monthly Storage Cost Calculator|Service Uptime Calculator|Downtime Calculator|Cache Hit Rate Calculator|System Error Rate Calculator|Request Throughput Calculator|Bandwidth Capacity Calculator'],
+['Digital Marketing & SEO','Click-Through Rate Calculator|Cost per Click Calculator|Cost per Thousand Impressions Calculator|Cost per Acquisition Calculator|Return on Ad Spend Calculator|Website Bounce Rate Calculator|Session Conversion Rate Calculator|Email Open Rate Calculator|Email Click Rate Calculator|Revenue per Thousand Impressions Calculator'],
+['Event Planning','Event Cost per Guest Calculator|Catering Portion Calculator|Event Table Count Calculator|Venue Capacity Utilization Calculator|Ticket Gross Revenue Calculator|Ticket Net Revenue Calculator|Event Profit Calculator|Event Profit Margin Calculator|Guest to Volunteer Ratio Calculator|Event Registration Rate Calculator'],
+['Materials & Manufacturing','Material Density Calculator|Material Volume Calculator|Material Mass Calculator|Sheet Material Weight Calculator|Cylinder Volume Calculator|Pipe Wall Volume Calculator|Thermal Expansion Calculator|Material Waste Calculator|Material Yield Calculator|Material Cost Calculator'],
+['Business Planning','Gross Profit Margin Calculator|Contribution Margin Ratio Calculator|Operating Profit Margin Calculator|Break-Even Revenue Calculator|Markup on Cost Calculator|Discount Amount Calculator|Sales Growth Rate Calculator|Customer Acquisition Cost Calculator|Customer Lifetime Value Calculator|Customer Churn Rate Calculator']);
 const slugify = s => s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const categories = groups.map((g,i)=>({id:`cat-${i+1}`,name:g[0],slug:slugify(g[0]),description:`Practical ${g[0].toLowerCase()} tools with clear assumptions and instant results.`,items:g[1].split('|')}));
 const calculators=[]; categories.forEach((c,ci)=>c.items.forEach((title,j)=>calculators.push({id:ci*10+j+1,slug:`${slugify(title)}-${ci*10+j+1}`,title,category:c.name,categoryId:c.id,description:`Calculate ${title.replace(/ Calculator| Converter/,'').toLowerCase()} values using the inputs and method shown below.`,keywords:`${title} ${c.name} ${title.toLowerCase().replace(' calculator','')}`,formula:`${c.name} calculation; see the method and assumptions displayed with the result.`,categoryIndex:ci,itemIndex:j})));
@@ -187,6 +197,106 @@ fieldDefs.push(["Activity amount","Emission factor (kg/unit)"],
 ["Capacitance (farads)","Voltage (V)"],
 ["Resistance (ohms)","Capacitance (farads)"],
 ["Battery voltage (V)","Capacity (Ah)"]);
+fieldDefs.push(["Length (m)","Width (m)","Thickness (m)"],
+["Slab area (m2)","Thickness (m)"],
+["Concrete volume (m3)","Bag yield (litres)"],
+["Rebar diameter (mm)","Rebar length (m)"],
+["Rise (m)","Run (m)"],
+["Rise (m)","Run (m)"],
+["Length (m)","Width (m)","Depth (m)"],
+["Road area (m2)","Asphalt thickness (m)","Asphalt density (tonnes/m3)"],
+["Point load (N)","Beam length (mm)","Young modulus (N/mm2)","Second moment of area (mm4)"],
+["Lateral pressure coefficient","Soil unit weight (kN/m3)","Wall height (m)"],
+["Employee separations","Average headcount"],
+["Employees retained","Starting headcount"],
+["Absence days","Scheduled work days"],
+["Total work hours","Standard full-time hours"],
+["Overtime hours","Hourly pay","Overtime multiplier"],
+["Recruitment costs","Number of hires"],
+["Accepted offers","Offers made"],
+["Annual revenue","Average employee count"],
+["Total payroll","Total revenue"],
+["Starting headcount","Ending headcount"],
+["Distance (km)","Fuel used (L)"],
+["Fuel used (L)","Distance (km)"],
+["Trip distance (km)","Fuel economy (km/L)","Fuel price per litre"],
+["Distance (km)","Average speed (km/h)"],
+["Distance (km)","Travel time (hours)"],
+["Average speed (km/h)","Travel time (hours)"],
+["Passengers","Available seats"],
+["Operating hours","Available hours"],
+["Speed (m/s)","Friction coefficient"],
+["Fuel used (L)","Emission factor (kg CO2/L)"],
+["Claim probability (0–1)","Expected claim severity"],
+["Claims paid","Premiums earned"],
+["Operating expenses","Premiums earned"],
+["Loss ratio (%)","Expense ratio (%)"],
+["Claim amount","Deductible"],
+["Eligible amount","Coinsurance rate (%)"],
+["Eligible claim amount","Deductible","Copay"],
+["Number of claims","Policy years"],
+["Total claims paid","Number of claims"],
+["Annual premium","Coverage amount"],
+["Garden area (m2)","Soil depth (m)"],
+["Garden area (m2)","Mulch depth (m)"],
+["Garden area (m2)","Seed rate (g/m2)"],
+["Lawn length (m)","Lawn width (m)"],
+["Garden area (m2)","Plant spacing (m)"],
+["Garden area (m2)","Fertilizer rate (kg/m2)"],
+["Soil volume (L)","Compost volume (L)"],
+["Water volume (L)","Flow rate (L/min)"],
+["Garden length (m)","Garden width (m)"],
+["Paved area (m2)","Paver area (m2)"],
+["File size (MB)","Bandwidth (Mbps)"],
+["Original file size (MB)","Compressed file size (MB)"],
+["Current storage (GB)","Annual growth rate (%)","Years"],
+["Storage used (GB)","Price per GB per month"],
+["Total service hours","Downtime hours"],
+["Total hours in period","Uptime (%)"],
+["Cache hits","Cache misses"],
+["Failed requests","Total requests"],
+["Completed requests","Time (seconds)"],
+["Concurrent users","Bandwidth per user (Mbps)","Concurrency factor (%)"],
+["Ad clicks","Ad impressions"],
+["Advertising spend","Number of clicks"],
+["Advertising spend","Ad impressions"],
+["Advertising spend","Conversions"],
+["Revenue from ads","Advertising spend"],
+["Bounced sessions","Total sessions"],
+["Conversions","Total sessions"],
+["Emails opened","Emails delivered"],
+["Email clicks","Emails delivered"],
+["Revenue","Ad impressions"],
+["Total event budget","Guest count"],
+["Guest count","Portions per guest"],
+["Guest count","Seats per table"],
+["Guest count","Venue capacity"],
+["Tickets sold","Ticket price"],
+["Tickets sold","Net price per ticket"],
+["Event revenue","Event cost"],
+["Event profit","Event revenue"],
+["Guest count","Volunteers"],
+["Registrations","Invitations sent"],
+["Material mass (kg)","Material volume (m3)"],
+["Material mass (kg)","Material density (kg/m3)"],
+["Material density (kg/m3)","Material volume (m3)"],
+["Sheet area (m2)","Thickness (m)","Material density (kg/m3)"],
+["Cylinder radius (m)","Cylinder height (m)"],
+["Pipe outer diameter (m)","Pipe inner diameter (m)","Pipe length (m)"],
+["Expansion coefficient (1/°C)","Original length (m)","Temperature change (°C)"],
+["Input material mass (kg)","Usable material mass (kg)"],
+["Usable output (kg)","Input material (kg)"],
+["Material quantity","Cost per unit"],
+["Revenue","Cost of goods sold"],
+["Selling price","Variable cost per unit"],
+["Operating profit","Revenue"],
+["Fixed costs","Contribution margin ratio (0–1)"],
+["Unit cost","Markup (%)"],
+["Original price","Discount (%)"],
+["Previous sales","Current sales"],
+["Marketing spend","New customers acquired"],
+["Average revenue per month","Gross margin (%)","Customer lifetime (months)"],
+["Customers lost","Starting customers"]);
 const money=(n)=>Number.isFinite(n)?Number(n.toFixed(6)):n;
 const nums=s=>{const parts=String(s).split(',');if(!parts.length||parts.some(x=>!x.trim()))throw Error('Enter a comma-separated list of numbers without empty items.');const values=parts.map(x=>Number(x.trim()));if(values.some(x=>!Number.isFinite(x)))throw Error('Every list item must be a valid finite number.');return values};
 const parseDate=s=>{const d=new Date(`${s}T00:00:00Z`);if(!/^\d{4}-\d{2}-\d{2}$/.test(s)||Number.isNaN(+d)||d.toISOString().slice(0,10)!==s)throw Error('Enter a valid date in YYYY-MM-DD format.');return d};
@@ -558,6 +668,17 @@ case 36:return [()=>{positive(b,'Store visitors');return result(a/b*100,'%')},()
 case 37:return [()=>{positive(b,'Gross income');return result(a/b*100,'% savings')},()=>{positive(b,'Gross income');return result(a/b*100,'% expenses')},()=>{positive(b,'Gross monthly income');return result(a/b*100,'% DTI')},()=>{positive(b,'Monthly essential expenses');return result(a/b,'months')},()=>{positive(b,'Days in budget period');return result(a/b,'per day')},()=>result(a-b,'net worth'),()=>result(a-b,'monthly cash flow'),()=>{positive(b,'Months to save');return result(a/b,'per month')},()=>result(a-b,'over/under budget'),()=>{if(!Number.isInteger(b)||b<=0)throw Error('Number of people must be a positive integer.');return result(a/b,'per person')}][i]();
 case 38:return [()=>{positive(b,'Original servings');return result(a/b,'scale factor')},()=>{positive(b,'Number of servings');return result(a/b,'kcal/serving')},()=>result(a*b,'ingredient cost'),()=>{positive(b,'Flour weight');return result(a/b*100,'% hydration')},()=>result(a*4+b*4+c*9,'kcal'),()=>{positive(b,'Total food prepared');return result(a/b*100,'% waste')},()=>{positive(b,'Weight');return result(a/b*100,'price/100g')},()=>result((a-32)*5/9,'°C'),()=>{positive(b,'Flour weight');return result(a/b*100,'% baker percentage')},()=>{positive(b,'Raw weight');return result(a/b*100,'% cooking yield')}][i]();
 case 39:return [()=>result(a*b,'V'),()=>{positive(b,'Resistance');return result(a/b,'A')},()=>{positive(b,'Current');return result(a/b,'ohms')},()=>result(a*b,'W'),()=>result(a+b,'ohms'),()=>{if(a<=0||b<=0)throw Error('Both resistances must be greater than zero.');return result(1/(1/a+1/b),'ohms')},()=>result(a*b,'coulombs'),()=>result(.5*a*b*b,'joules'),()=>result(a*b,'seconds'),()=>result(a*b,'Wh')][i]();
+
+case 40:return [()=>result(a*b*c,'m3'),()=>result(a*b,'m3'),()=>{positive(b,'Bag yield');return result(Math.ceil(a*1000/b),'bags')},()=>result(a*a/162*b,'kg'),()=>{positive(b,'Run');return result(a/b*100,'%')},()=>{positive(b,'Run');return result(Math.atan(a/b)*180/Math.PI,'degrees')},()=>result(a*b*c,'m3'),()=>result(a*b*c,'tonnes'),()=>{positive(d,'Second moment of area');positive(c,'Young modulus');return result(a*b*b*b/(3*c*d),'mm')},()=>result(.5*a*b*c*c,'kN/m')][i]();
+case 41:return [()=>{positive(b,'Average headcount');return result(a/b*100,'%')},()=>{positive(b,'Starting headcount');return result(a/b*100,'%')},()=>{positive(b,'Scheduled work days');return result(a/b*100,'%')},()=>{positive(b,'Standard full-time hours');return result(a/b,'FTE')},()=>{positive(c,'Overtime multiplier');return result(a*b*c,'pay')},()=>{positive(b,'Number of hires');return result(a/b,'cost/hire')},()=>{positive(b,'Offers made');return result(a/b*100,'%')},()=>{positive(b,'Average employee count');return result(a/b,'revenue/employee')},()=>{positive(b,'Total revenue');return result(a/b*100,'%')},()=>{if(a<=0)throw Error('Starting headcount must be greater than zero.');return result((b-a)/a*100,'% growth')}][i]();
+case 42:return [()=>{positive(b,'Fuel used');return result(a/b,'km/L')},()=>{positive(b,'Distance');return result(a/b*100,'L/100km')},()=>{positive(b,'Fuel economy');return result(a/b*c,'fuel cost')},()=>{positive(b,'Average speed');return result(a/b,'hours')},()=>{positive(b,'Travel time');return result(a/b,'km/h')},()=>result(a*b,'km'),()=>{positive(b,'Available seats');return result(a/b*100,'% load')},()=>{positive(b,'Available hours');return result(a/b*100,'% utilization')},()=>{if(b<=0||b>1)throw Error('Friction coefficient must be greater than 0 and at most 1.');return result(a*a/(2*b*9.80665),'m')},()=>result(a*b,'kg CO2')][i]();
+case 43:return [()=>{if(a<0||a>1)throw Error('Claim probability must be between 0 and 1.');return result(a*b,'expected cost')},()=>{positive(b,'Premiums earned');return result(a/b*100,'% loss ratio')},()=>{positive(b,'Premiums earned');return result(a/b*100,'% expense ratio')},()=>result(a+b,'% combined ratio'),()=>result(Math.max(0,a-b),'claim after deductible'),()=>{if(b<0||b>100)throw Error('Coinsurance rate must be from 0 to 100 percent.');return result(a*b/100,'coinsurance payment')},()=>result(Math.max(0,a-b-c),'insurer payout'),()=>{positive(b,'Policy years');return result(a/b,'claims/policy-year')},()=>{positive(b,'Number of claims');return result(a/b,'average claim')},()=>{positive(b,'Coverage amount');return result(a/b,'premium/coverage unit')}][i]();
+case 44:return [()=>result(a*b,'m3 soil'),()=>result(a*b,'m3 mulch'),()=>result(a*b,'g seed'),()=>result(a*b,'m2'),()=>{positive(b,'Plant spacing');return result(Math.floor(a/(b*b)),'plants (area-grid estimate)')},()=>result(a*b,'kg fertilizer'),()=>result(a+b,'L blend'),()=>{positive(b,'Flow rate');return result(a/b,'minutes')},()=>result(2*(a+b),'m perimeter'),()=>{positive(b,'Paver area');return result(Math.ceil(a/b),'pavers')}][i]();
+case 45:return [()=>{positive(b,'Bandwidth');return result(a*8/b,'seconds')},()=>{positive(b,'Compressed file size');return result(a/b,'compression ratio')},()=>result(a*Math.pow(1+b/100,c),'GB'),()=>result(a*b,'cost/month'),()=>{if(a<=0||b<0||b>a)throw Error('Downtime must be between zero and total service hours.');return result((a-b)/a*100,'% uptime')},()=>{if(b<0||b>100)throw Error('Uptime must be from 0 to 100 percent.');return result(a*(1-b/100),'hours downtime')},()=>{if(a+b<=0)throw Error('Cache hits plus misses must be greater than zero.');return result(a/(a+b)*100,'% hit rate')},()=>{positive(b,'Total requests');return result(a/b*100,'% errors')},()=>{positive(b,'Time');return result(a/b,'requests/second')},()=>result(a*b*c/100,'Mbps')][i]();
+case 46:return [()=>{positive(b,'Ad impressions');return result(a/b*100,'% CTR')},()=>{positive(b,'Number of clicks');return result(a/b,'cost/click')},()=>{positive(b,'Ad impressions');return result(a/b*1000,'cost/1000 impressions')},()=>{positive(b,'Conversions');return result(a/b,'cost/acquisition')},()=>{positive(b,'Advertising spend');return result(a/b,'ROAS')},()=>{positive(b,'Total sessions');return result(a/b*100,'% bounce')},()=>{positive(b,'Total sessions');return result(a/b*100,'% conversion')},()=>{positive(b,'Emails delivered');return result(a/b*100,'% open')},()=>{positive(b,'Emails delivered');return result(a/b*100,'% click')},()=>{positive(b,'Ad impressions');return result(a/b*1000,'revenue/1000 impressions')}][i]();
+case 47:return [()=>{positive(b,'Guest count');return result(a/b,'cost/guest')},()=>result(a*b,'servings'),()=>{if(!Number.isInteger(b)||b<=0)throw Error('Seats per table must be a positive integer.');return result(Math.ceil(a/b),'tables')},()=>{positive(b,'Venue capacity');return result(a/b*100,'% utilization')},()=>result(a*b,'gross ticket revenue'),()=>result(a*b,'net ticket revenue'),()=>result(a-b,'event profit'),()=>{if(b===0)throw Error('Event revenue must not be zero.');return result(a/b*100,'% margin')},()=>{positive(b,'Volunteers');return result(a/b,'guests/volunteer')},()=>{positive(b,'Invitations sent');return result(a/b*100,'% registration')}][i]();
+case 48:return [()=>{positive(b,'Material volume');return result(a/b,'kg/m3')},()=>{positive(b,'Material density');return result(a/b,'m3')},()=>result(a*b,'kg'),()=>result(a*b*c,'kg'),()=>result(Math.PI*a*a*b,'m3'),()=>{if(b<=0||b>=a)throw Error('Inner diameter must be positive and smaller than outer diameter.');return result(Math.PI*(a*a-b*b)/4*c,'m3')},()=>result(a*b*c,'m expansion'),()=>result(a-b,'kg waste'),()=>{positive(b,'Input material');return result(a/b*100,'% yield')},()=>result(a*b,'material cost')][i]();
+case 49:return [()=>{positive(a,'Revenue');return result((a-b)/a*100,'% gross margin')},()=>{if(a<=0)throw Error('Selling price must be greater than zero.');return result((a-b)/a*100,'% contribution margin')},()=>{positive(b,'Revenue');return result(a/b*100,'% operating margin')},()=>{if(b<=0||b>1)throw Error('Contribution margin ratio must be greater than 0 and at most 1.');return result(a/b,'break-even revenue')},()=>result(a*(1+b/100),'price after markup'),()=>result(a*b/100,'discount amount'),()=>{if(a===0)throw Error('Previous sales must not be zero.');return result((b-a)/a*100,'% sales growth')},()=>{positive(b,'New customers acquired');return result(a/b,'acquisition cost')},()=>{if(b<0||b>100)throw Error('Gross margin must be from 0 to 100 percent.');return result(a*b/100*c,'customer lifetime value')},()=>{if(a<0||b<=0||a>b)throw Error('Customers lost must be between zero and starting customers.');return result(a/b*100,'% churn')}][i]();
 default:throw Error('Unknown calculator.');}}
 function fact(n){if(!Number.isInteger(n)||n<0||n>170)throw Error('Enter an integer from 0 to 170.');let x=1;for(let i=2;i<=n;i++)x*=i;return x}
 function digital(x,y,base,op='+'){const patterns={2:/^[01]+$/,8:/^[0-7]+$/,16:/^[0-9a-f]+$/i};const parse=s=>{const t=String(s||'').trim();if(!patterns[base]?.test(t))throw Error('Enter a valid non-negative base-'+base+' integer.');return BigInt((base===16?'0x':base===8?'0o':'0b')+t)};const a=parse(x),b=parse(y);let value;if(op==='+')value=a+b;else if(op==='-')value=a-b;else if(op==='*')value=a*b;else if(op==='/'){if(b===0n)throw Error('Cannot divide by zero.');value=a/b}else throw Error('Choose +, -, *, or /. Integer division discards the remainder.');return {value:value.toString(base).toUpperCase(),unit:`base ${base} result`}}
