@@ -4,7 +4,7 @@ Static browser-based calculator directory. Calculations run locally; no backend 
 
 ## Current build status
 
-The active expansion branch contains **500 calculators across 50 categories**. Each calculator has a distinct catalog ID and route slug. The 10,000-calculator target remains in progress and is not published on the default branch.
+The active expansion branch contains **510 calculators across 51 categories**. Each calculator has a distinct catalog ID and route slug. The 10,000-calculator target remains in progress and is not published on the default branch.
 
 ## Run locally
 

@@ -15,10 +15,10 @@ const close = (actual, expected, tolerance = 1e-6) =>
   assert.ok(Math.abs(Number(actual) - expected) <= tolerance, String(actual) + ' != ' + expected);
 
 test('catalog structure and unique routes', () => {
-  assert.equal(catalog.length, 500);
-  assert.equal(new Set(catalog.map(x => x.id)).size, 500);
-  assert.equal(new Set(catalog.map(x => x.slug)).size, 500);
-  assert.equal(new Set(catalog.map(x => x.category)).size, 50);
+  assert.equal(catalog.length, 510);
+  assert.equal(new Set(catalog.map(x => x.id)).size, 510);
+  assert.equal(new Set(catalog.map(x => x.slug)).size, 510);
+  assert.equal(new Set(catalog.map(x => x.category)).size, 51);
   assert.ok(catalog.every(x => x.title && x.slug && x.category));
 });
 test('basic math and list input validation', () => {
@@ -453,6 +453,13 @@ expectedByCategory.push(['Civil engineering',[[401,{"a":5,"b":3,"c":0.1},1.5],[4
 ['Materials and manufacturing',[[481,{"a":100,"b":2},50],[482,{"a":100,"b":50},2],[483,{"a":50,"b":2},100],[484,{"a":2,"b":0.01,"c":7800},156],[485,{"a":2,"b":5},62.831853],[486,{"a":0.1,"b":0.08,"c":2},0.005654867],[487,{"a":0.000012,"b":10,"c":50},0.006],[488,{"a":100,"b":80},20],[489,{"a":80,"b":100},80],[490,{"a":10,"b":5},50]]],
 ['Business planning',[[491,{"a":1000,"b":600},40],[492,{"a":100,"b":60},40],[493,{"a":10,"b":100},10],[494,{"a":10000,"b":0.25},40000],[495,{"a":100,"b":25},125],[496,{"a":100,"b":10},10],[497,{"a":100,"b":120},20],[498,{"a":10000,"b":20},500],[499,{"a":100,"b":50,"c":12},600],[500,{"a":10,"b":100},10]]]);
 
+
+expectedByCategory.push(['Healthcare operations',[
+[501,{a:120,b:6},20],[502,{a:80,b:100},80],[503,{a:10,b:100},10],
+[504,{a:75,b:100},75],[505,{a:120,b:10},12],[506,{a:8,b:40},.2],
+[507,{a:300,b:30},10],[508,{a:5000,b:100},50],[509,{a:5,b:100},5],[510,{a:6,b:8},75]
+]]);
+
 for (const [category,cases] of expectedByCategory) {
   test('expected values: '+category, () => {
     for (const [id,input,expected] of cases) {
@@ -473,10 +480,10 @@ test('SEO routes and calculator page assets match the GitHub Pages root', () => 
   assert.match(page,/src="assets\/js\/app\.js"/);
   assert.doesNotMatch(page,/\.\.\/assets|\.\.\/calculators\.html|\.\.\/categories\.html/);
   const sitemap=fs.readFileSync('sitemap.xml','utf8');
-  assert.equal((sitemap.match(/<loc>/g)||[]).length,508);
+  assert.equal((sitemap.match(/<loc>/g)||[]).length,518);
   for(const item of catalog)assert.ok(sitemap.includes('calculator.html?calc='+item.slug),'Missing sitemap URL for '+item.id);
   const home=fs.readFileSync('index.html','utf8');
-  assert.match(home,/500 Free Online Calculators/);
+  assert.match(home,/510 Free Online Calculators/);
 });
 
 test('edge-case validation', () => {
@@ -493,4 +500,9 @@ test('edge-case validation', () => {
   assert.throws(() => calc(429, {a:20,b:0}), /Friction coefficient/);
   assert.throws(() => calc(431, {a:2,b:100}), /Claim probability/);
   assert.throws(() => calc(494, {a:1000,b:2}), /Contribution margin ratio/);
+  assert.throws(() => calc(502, {a:101,b:100}), /Occupied beds/);
+  assert.throws(() => calc(503, {a:101,b:100}), /Missed appointments/);
+  assert.throws(() => calc(504, {a:101,b:100}), /Completed appointments/);
+  assert.throws(() => calc(509, {a:101,b:100}), /Readmissions/);
+  assert.throws(() => calc(510, {a:9,b:8}), /Operating hours/);
 });

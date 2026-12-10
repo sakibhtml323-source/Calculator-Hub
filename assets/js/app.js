@@ -57,6 +57,19 @@ groups.push(['Civil Engineering','Concrete Volume Calculator|Concrete Slab Volum
 ['Event Planning','Event Cost per Guest Calculator|Catering Portion Calculator|Event Table Count Calculator|Venue Capacity Utilization Calculator|Ticket Gross Revenue Calculator|Ticket Net Revenue Calculator|Event Profit Calculator|Event Profit Margin Calculator|Guest to Volunteer Ratio Calculator|Event Registration Rate Calculator'],
 ['Materials & Manufacturing','Material Density Calculator|Material Volume Calculator|Material Mass Calculator|Sheet Material Weight Calculator|Cylinder Volume Calculator|Pipe Wall Volume Calculator|Thermal Expansion Calculator|Material Waste Calculator|Material Yield Calculator|Material Cost Calculator'],
 ['Business Planning','Gross Profit Margin Calculator|Contribution Margin Ratio Calculator|Operating Profit Margin Calculator|Break-Even Revenue Calculator|Markup on Cost Calculator|Discount Amount Calculator|Sales Growth Rate Calculator|Customer Acquisition Cost Calculator|Customer Lifetime Value Calculator|Customer Churn Rate Calculator']);
+groups.push(['Healthcare Operations','Patient Wait Time Calculator|Bed Occupancy Rate Calculator|Appointment No-Show Rate Calculator|Appointment Utilization Calculator|Average Length of Stay Calculator|Staff-to-Patient Ratio Calculator|Medication Inventory Days Calculator|Clinic Revenue per Visit Calculator|Readmission Rate Calculator|Medical Equipment Utilization Calculator']);
+fieldDefs.push(
+['Total patient wait time (minutes)','Patients seen'],
+['Occupied beds','Staffed beds'],
+['Missed appointments','Scheduled appointments'],
+['Completed appointments','Available appointment slots'],
+['Total inpatient days','Discharges'],
+['Clinical staff count','Patients count'],
+['Units on hand','Average units used per day'],
+['Clinic revenue','Completed visits'],
+['Readmissions','Discharges'],
+['Equipment operating hours','Available equipment hours']
+);
 const slugify = s => s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const categories = groups.map((g,i)=>({id:`cat-${i+1}`,name:g[0],slug:slugify(g[0]),description:`Practical ${g[0].toLowerCase()} tools with clear assumptions and instant results.`,items:g[1].split('|')}));
 const calculators=[]; categories.forEach((c,ci)=>c.items.forEach((title,j)=>calculators.push({id:ci*10+j+1,slug:`${slugify(title)}-${ci*10+j+1}`,title,category:c.name,categoryId:c.id,description:`Calculate ${title.replace(/ Calculator| Converter/,'').toLowerCase()} values using the inputs and method shown below.`,keywords:`${title} ${c.name} ${title.toLowerCase().replace(' calculator','')}`,formula:`${c.name} calculation; see the method and assumptions displayed with the result.`,categoryIndex:ci,itemIndex:j})));
@@ -679,6 +692,18 @@ case 46:return [()=>{positive(b,'Ad impressions');return result(a/b*100,'% CTR')
 case 47:return [()=>{positive(b,'Guest count');return result(a/b,'cost/guest')},()=>result(a*b,'servings'),()=>{if(!Number.isInteger(b)||b<=0)throw Error('Seats per table must be a positive integer.');return result(Math.ceil(a/b),'tables')},()=>{positive(b,'Venue capacity');return result(a/b*100,'% utilization')},()=>result(a*b,'gross ticket revenue'),()=>result(a*b,'net ticket revenue'),()=>result(a-b,'event profit'),()=>{if(b===0)throw Error('Event revenue must not be zero.');return result(a/b*100,'% margin')},()=>{positive(b,'Volunteers');return result(a/b,'guests/volunteer')},()=>{positive(b,'Invitations sent');return result(a/b*100,'% registration')}][i]();
 case 48:return [()=>{positive(b,'Material volume');return result(a/b,'kg/m3')},()=>{positive(b,'Material density');return result(a/b,'m3')},()=>result(a*b,'kg'),()=>result(a*b*c,'kg'),()=>result(Math.PI*a*a*b,'m3'),()=>{if(b<=0||b>=a)throw Error('Inner diameter must be positive and smaller than outer diameter.');return result(Math.PI*(a*a-b*b)/4*c,'m3')},()=>result(a*b*c,'m expansion'),()=>result(a-b,'kg waste'),()=>{positive(b,'Input material');return result(a/b*100,'% yield')},()=>result(a*b,'material cost')][i]();
 case 49:return [()=>{positive(a,'Revenue');return result((a-b)/a*100,'% gross margin')},()=>{if(a<=0)throw Error('Selling price must be greater than zero.');return result((a-b)/a*100,'% contribution margin')},()=>{positive(b,'Revenue');return result(a/b*100,'% operating margin')},()=>{if(b<=0||b>1)throw Error('Contribution margin ratio must be greater than 0 and at most 1.');return result(a/b,'break-even revenue')},()=>result(a*(1+b/100),'price after markup'),()=>result(a*b/100,'discount amount'),()=>{if(a===0)throw Error('Previous sales must not be zero.');return result((b-a)/a*100,'% sales growth')},()=>{positive(b,'New customers acquired');return result(a/b,'acquisition cost')},()=>{if(b<0||b>100)throw Error('Gross margin must be from 0 to 100 percent.');return result(a*b/100*c,'customer lifetime value')},()=>{if(a<0||b<=0||a>b)throw Error('Customers lost must be between zero and starting customers.');return result(a/b*100,'% churn')}][i]();
+case 50:return [
+()=>{positive(b,'Patients seen');return result(a/b,'minutes/patient')},
+()=>{positive(b,'Staffed beds');if(a<0||a>b)throw Error('Occupied beds must be between zero and staffed beds.');return result(a/b*100,'% occupancy')},
+()=>{positive(b,'Scheduled appointments');if(a<0||a>b)throw Error('Missed appointments must be between zero and scheduled appointments.');return result(a/b*100,'% no-show')},
+()=>{positive(b,'Available appointment slots');if(a<0||a>b)throw Error('Completed appointments must be between zero and available slots.');return result(a/b*100,'% utilization')},
+()=>{positive(b,'Discharges');return result(a/b,'days/discharge')},
+()=>{positive(b,'Patients count');return result(a/b,'staff/patient')},
+()=>{positive(b,'Average daily use');return result(a/b,'days of stock')},
+()=>{positive(b,'Completed visits');return result(a/b,'revenue/visit')},
+()=>{positive(b,'Discharges');if(a<0||a>b)throw Error('Readmissions must be between zero and discharges.');return result(a/b*100,'% readmission')},
+()=>{positive(b,'Available equipment hours');if(a<0||a>b)throw Error('Operating hours must be between zero and available hours.');return result(a/b*100,'% utilization')}
+][i]();
 default:throw Error('Unknown calculator.');}}
 function fact(n){if(!Number.isInteger(n)||n<0||n>170)throw Error('Enter an integer from 0 to 170.');let x=1;for(let i=2;i<=n;i++)x*=i;return x}
 function digital(x,y,base,op='+'){const patterns={2:/^[01]+$/,8:/^[0-7]+$/,16:/^[0-9a-f]+$/i};const parse=s=>{const t=String(s||'').trim();if(!patterns[base]?.test(t))throw Error('Enter a valid non-negative base-'+base+' integer.');return BigInt((base===16?'0x':base===8?'0o':'0b')+t)};const a=parse(x),b=parse(y);let value;if(op==='+')value=a+b;else if(op==='-')value=a-b;else if(op==='*')value=a*b;else if(op==='/'){if(b===0n)throw Error('Cannot divide by zero.');value=a/b}else throw Error('Choose +, -, *, or /. Integer division discards the remainder.');return {value:value.toString(base).toUpperCase(),unit:`base ${base} result`}}
