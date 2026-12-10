@@ -110,7 +110,7 @@ test('marketing, travel, food, agriculture and lifestyle', () => {
 test('polynomial and matrix calculations', () => {
   close(calc(187, {aRaw:'1,2',b:3}).value, 1);
   close(calc(188, {aRaw:'1,0',b:0,c:2,d:10}).value, 2);
-  assert.equal(calc(186, {aRaw:'1,2,3,4',bRaw:'5,6,7,8'}).value, '6, 8, 10, 12');
+  assert.equal(calc(186, {aRaw:'1,2,3,4',bRaw:'5,6,7,8'}).value, '6, 8; 10, 12');
 });
 
 test('edge-case validation', () => {
