@@ -1,41 +1,36 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Catalog integrity checks — Calculator Hub</title>
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script defer src="assets/js/app.js"></script>
-</head>
-<body>
-  <main class="calculator-page">
-    <h1>Catalog integrity checks</h1>
-    <p>This page checks catalog structure and URL uniqueness. It does not claim that every calculator formula has passed numerical verification.</p>
-    <pre id="testOutput" aria-live="polite">Running checks…</pre>
-  </main>
-  <script>
-  window.addEventListener('load', () => {
-    const results = [];
-    let passed = 0, failed = 0;
-    const test = (name, fn) => {
-      try {
-        const detail = fn();
-        if (detail !== true) throw new Error(detail || 'Check returned false');
-        results.push('PASS  ' + name); passed++;
-      } catch (error) {
-        results.push('FAIL  ' + name + ': ' + error.message); failed++;
-      }
-    };
-    const catalog = window.CalculatorHubCatalog;
-    test('catalog API is available', () => Array.isArray(catalog));
-    test('catalog contains 200 registered entries', () => catalog && catalog.length === 200);
-    test('calculator IDs are unique', () => catalog && new Set(catalog.map(x => x.id)).size === catalog.length);
-    test('calculator slugs are unique', () => catalog && new Set(catalog.map(x => x.slug)).size === catalog.length);
-    test('every entry has a title, category and slug', () => catalog && catalog.every(x => x.title && x.category && /^[a-z0-9-]+$/.test(x.slug)));
-    test('catalog contains 20 categories', () => catalog && new Set(catalog.map(x => x.category)).size === 20);
-    const output = document.querySelector('#testOutput');
-    output.textContent = results.join('\\n') + '\\n\\n' + passed + ' passed, ' + failed + ' failed.\nNumerical formula tests: not included in this structural suite.';
-  });
-  </script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator regression checks — Calculator Hub</title><link rel="stylesheet" href="assets/css/styles.css"><script defer src="assets/js/app.js"></script></head>
+<body><main class="calculator-page"><h1>Calculator regression checks</h1><p>Structural checks plus selected known-answer formula tests. This is not certification of every calculator.</p><pre id="testOutput" aria-live="polite">Running tests…</pre></main>
+<script>
+window.addEventListener('load',()=>{
+ const lines=[];let pass=0,fail=0;
+ const test=(name,fn)=>{try{if(fn()!==true)throw Error('unexpected result');lines.push('PASS '+name);pass++}catch(e){lines.push('FAIL '+name+': '+e.message);fail++}};
+ const close=(actual,expected,tol=1e-6)=>Math.abs(Number(actual)-expected)<=tol;
+ const c=window.CalculatorHubCatalog,run=window.CalculatorHubCalculate;
+ test('catalog API exists',()=>Array.isArray(c));
+ test('catalog has 200 entries',()=>c?.length===200);
+ test('IDs are unique',()=>c&&new Set(c.map(x=>x.id)).size===c.length);
+ test('slugs are unique',()=>c&&new Set(c.map(x=>x.slug)).size===c.length);
+ test('all entries have metadata',()=>c&&c.every(x=>x.title&&x.category&&/^[a-z0-9-]+$/.test(x.slug)));
+ test('20 categories exist',()=>c&&new Set(c.map(x=>x.category)).size===20);
+ test('basic addition',()=>close(run(1,{a:2,b:3}).value,5));
+ test('percentage calculation',()=>close(run(3,{a:25,b:100}).value,25));
+ test('fraction division',()=>close(run(4,{a:1,b:2,c:1,d:4}).value,0.5));
+ test('BMI calculation',()=>close(run(41,{a:70,b:175}).value,70/Math.pow(1.75,2)));
+ test('date parser rejects impossible date',()=>{try{run(51,{aRaw:'2025-02-30',bRaw:'2025-03-01'});return false}catch(e){return /valid date/.test(e.message)}});
+ test('length conversion metres to kilometres',()=>close(run(61,{a:1000,bRaw:'m',cRaw:'km'}).value,1));
+ test('temperature conversion C to F',()=>close(run(63,{a:0,bRaw:'C',cRaw:'F'}).value,32));
+ test('mean of values',()=>close(run(91,{aRaw:'2,4,6'}).value,4));
+ test('circle area',()=>close(run(101,{a:1}).value,Math.PI));
+ test('force calculation',()=>close(run(111,{a:2,b:3}).value,6));
+ test('Ohm law voltage',()=>close(run(121,{a:12,b:2,d:6}).value,12));
+ test('binary addition',()=>run(131,{aRaw:'101',bRaw:'11'}).value==='1000');
+ test('IPv4 subnet network',()=>run(135,{aRaw:'192.168.1.10',bRaw:'24'}).value==='192.168.1.0 /24');
+ test('CTR percentage',()=>close(run(141,{a:5,b:100}).value,5));
+ test('fuel efficiency',()=>close(run(152,{a:300,b:30}).value,10));
+ test('cooking unit conversion',()=>close(run(162,{a:1,bRaw:'cup',cRaw:'ml'}).value,236.588));
+ test('quadratic equation root',()=>close(run(183,{a:1,b:0,c:0,d:-4}).value,2));
+ test('zero denominator rejected by subnet',()=>{try{run(135,{aRaw:'999.1.1.1',bRaw:'24'});return false}catch(e){return /valid IPv4/.test(e.message)}});
+ document.querySelector('#testOutput').textContent=lines.join('\\n')+'\\n\\n'+pass+' passed, '+fail+' failed.\\nThese selected tests do not establish correctness of all 200 formulas.';
+});
+</script></body></html>
