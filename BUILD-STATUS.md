@@ -2,20 +2,19 @@
 
 ## Current scope
 - 200 calculators across 20 categories, with stable unique route slugs.
-- Testable catalog and calculation API.
-- Text, date, unit, list, and pet-type fields are preserved by calculator ID.
-- Blank required fields and non-finite numeric results are rejected.
-- Formula fixes across finance, salary, health, dates, construction, education, geometry, electrical, travel, cooking, agriculture, advanced mathematics, and lifestyle.
+- Testable calculation API; numeric and raw text/date/unit/list inputs are mapped explicitly.
+- Formula and input-mapping corrections across finance, business, salary, health, dates, construction, education, statistics, geometry, physics, electrical, digital, travel, cooking, agriculture, advanced mathematics, and lifestyle.
 - Binary, hexadecimal, and octal arithmetic supports +, -, *, and integer division.
 - IPv4 subnetting accepts CIDR prefixes and contiguous dotted masks.
 - Kitchen mass and volume units are separated; density-dependent conversions are rejected.
-- Polynomial derivative/integral logic uses descending-power coefficients and entered bounds.
-- Selected edge-case validation added for fractions, rounding, compounding, probability, z-scores, polygons, logarithms, and quadratic equations.
+- Polynomial derivative and definite-integral calculations use descending-power coefficients and entered bounds.
+- Selected edge-case validation added for denominators, rates, probabilities, standard deviations, polygons, logarithms, and quadratic equations.
+- Refined calorie and macro outputs; the algebra calculator now evaluates ax + b separately from the linear equation solver.
 
 ## Automated validation
-- GitHub Actions Node.js regression workflow completed successfully.
-- Latest successful run: 11/11 test groups passed.
-- Coverage includes selected expected-value and invalid-input cases across the existing catalog.
+- Latest GitHub Actions run: **16/16 test groups passed**, run #37.
+- A representative-input smoke test invokes **all 200 calculator IDs** and checks for a usable result object and finite numeric outputs.
+- Additional tests check selected independently calculated expected values and invalid-input cases across multiple categories.
 
 ## Limitations
-The 11 test groups are selected regression coverage, not exhaustive verification of all 200 calculators. Every calculator still needs its own expected-value test, field/unit review, and boundary checks. The 10,000-calculator target is not complete.
+The 200-calculator smoke test confirms that each ID executes with representative inputs; it does not prove every formula is correct for every input. Expected-value, boundary, unit, assumptions, and browser-interface tests still need broader per-calculator coverage. The 10,000-calculator target is not complete, and the current branch is not live on the default branch.
