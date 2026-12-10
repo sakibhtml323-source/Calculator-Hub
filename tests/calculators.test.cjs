@@ -116,7 +116,7 @@ test('invalid inputs do not silently produce invalid network results', () => {
 });
 
 test('corrected salary, construction, education and home formulas', () => {
-  close(calc(31, {a: 20, b: 40, c: 52}).value, 41600);
+  close(calc(31, {a: 20, b: 40, c: 52}).value, 41600);\n  close(calc(12, {a: 1000, b: 5, c: 2}).value, 100);\n  close(calc(18, {a: 1000, b: 5, c: 10}).value, 613.9132535);\n  close(calc(54, {a: 1, b: 30, c: 2, d: 15}).value, 3.75);
   close(calc(33, {a: 52000, b: 40, c: 52}).value, 25);
   close(calc(37, {a: 52000, b: 40, c: 52, d: 10}).value, 27.5);
   close(calc(71, {a: 5, b: 3, c: 10, d: 2}).value, 3);
@@ -126,7 +126,7 @@ test('corrected salary, construction, education and home formulas', () => {
   close(calc(87, {a: 80, b: 50, c: 90, d: 50}).value, 100);
 });
 test('corrected geometry, electrical, travel, food and agriculture formulas', () => {
-  close(calc(106, {a: 6, b: 2}).value, 24);
+  close(calc(106, {a: 6, b: 2}).value, 10.3923048454);
   close(calc(126, {a: 1000, b: 2, c: 10, d: 30}).value, 600);
   close(calc(151, {a: 300, b: 10, c: 120}).value, 3600);
   close(calc(153, {a: 300, b: 500, c: 100}).value, 600);
