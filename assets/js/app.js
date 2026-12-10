@@ -58,18 +58,6 @@ groups.push(['Civil Engineering','Concrete Volume Calculator|Concrete Slab Volum
 ['Materials & Manufacturing','Material Density Calculator|Material Volume Calculator|Material Mass Calculator|Sheet Material Weight Calculator|Cylinder Volume Calculator|Pipe Wall Volume Calculator|Thermal Expansion Calculator|Material Waste Calculator|Material Yield Calculator|Material Cost Calculator'],
 ['Business Planning','Gross Profit Margin Calculator|Contribution Margin Ratio Calculator|Operating Profit Margin Calculator|Break-Even Revenue Calculator|Markup on Cost Calculator|Discount Amount Calculator|Sales Growth Rate Calculator|Customer Acquisition Cost Calculator|Customer Lifetime Value Calculator|Customer Churn Rate Calculator']);
 groups.push(['Healthcare Operations','Patient Wait Time Calculator|Bed Occupancy Rate Calculator|Appointment No-Show Rate Calculator|Appointment Utilization Calculator|Average Length of Stay Calculator|Staff-to-Patient Ratio Calculator|Medication Inventory Days Calculator|Clinic Revenue per Visit Calculator|Readmission Rate Calculator|Medical Equipment Utilization Calculator']);
-fieldDefs.push(
-['Total patient wait time (minutes)','Patients seen'],
-['Occupied beds','Staffed beds'],
-['Missed appointments','Scheduled appointments'],
-['Completed appointments','Available appointment slots'],
-['Total inpatient days','Discharges'],
-['Clinical staff count','Patients count'],
-['Units on hand','Average units used per day'],
-['Clinic revenue','Completed visits'],
-['Readmissions','Discharges'],
-['Equipment operating hours','Available equipment hours']
-);
 const slugify = s => s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const categories = groups.map((g,i)=>({id:`cat-${i+1}`,name:g[0],slug:slugify(g[0]),description:`Practical ${g[0].toLowerCase()} tools with clear assumptions and instant results.`,items:g[1].split('|')}));
 const calculators=[]; categories.forEach((c,ci)=>c.items.forEach((title,j)=>calculators.push({id:ci*10+j+1,slug:`${slugify(title)}-${ci*10+j+1}`,title,category:c.name,categoryId:c.id,description:`Calculate ${title.replace(/ Calculator| Converter/,'').toLowerCase()} values using the inputs and method shown below.`,keywords:`${title} ${c.name} ${title.toLowerCase().replace(' calculator','')}`,formula:`${c.name} calculation; see the method and assumptions displayed with the result.`,categoryIndex:ci,itemIndex:j})));
@@ -708,6 +696,18 @@ default:throw Error('Unknown calculator.');}}
 function fact(n){if(!Number.isInteger(n)||n<0||n>170)throw Error('Enter an integer from 0 to 170.');let x=1;for(let i=2;i<=n;i++)x*=i;return x}
 function digital(x,y,base,op='+'){const patterns={2:/^[01]+$/,8:/^[0-7]+$/,16:/^[0-9a-f]+$/i};const parse=s=>{const t=String(s||'').trim();if(!patterns[base]?.test(t))throw Error('Enter a valid non-negative base-'+base+' integer.');return BigInt((base===16?'0x':base===8?'0o':'0b')+t)};const a=parse(x),b=parse(y);let value;if(op==='+')value=a+b;else if(op==='-')value=a-b;else if(op==='*')value=a*b;else if(op==='/'){if(b===0n)throw Error('Cannot divide by zero.');value=a/b}else throw Error('Choose +, -, *, or /. Integer division discards the remainder.');return {value:value.toString(base).toUpperCase(),unit:`base ${base} result`}}
 function subnet(ip,prefix){const parts=String(ip).split('.').map(Number);if(parts.length!==4||parts.some(x=>!Number.isInteger(x)||x<0||x>255))throw Error('Enter a valid IPv4 address.');const maskText=String(prefix).trim().replace('/','');let bits;if(maskText.includes('.')){const m=maskText.split('.').map(Number);if(m.length!==4||m.some(x=>!Number.isInteger(x)||x<0||x>255))throw Error('Enter a valid subnet mask or prefix 0–32.');bits=m.map(x=>x.toString(2).padStart(8,'0')).join('');if(!/^1*0*$/.test(bits))throw Error('Subnet mask bits must be contiguous.')}else{const p=Number(maskText);if(!Number.isInteger(p)||p<0||p>32)throw Error('Enter a valid subnet mask or prefix 0–32.');bits='1'.repeat(p)+'0'.repeat(32-p)}const p=(bits.match(/1/g)||[]).length;const value=parts.reduce((s,x)=>(s*256+x)>>>0,0)>>>0,mask=p===0?0:(0xffffffff<<(32-p))>>>0,network=(value&mask)>>>0;return {value:`${[network>>>24,(network>>>16)&255,(network>>>8)&255,network&255].join('.')} /${p}`,unit:'network address'}}
+fieldDefs.push(
+['Total patient wait time (minutes)','Patients seen'],
+['Occupied beds','Staffed beds'],
+['Missed appointments','Scheduled appointments'],
+['Completed appointments','Available appointment slots'],
+['Total inpatient days','Discharges'],
+['Clinical staff count','Patients count'],
+['Units on hand','Average units used per day'],
+['Clinic revenue','Completed visits'],
+['Readmissions','Discharges'],
+['Equipment operating hours','Available equipment hours']
+);
 function showError(el,msg){el.textContent=msg;el.hidden=false}
 function safeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(_){}}
 function readStore(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(_){return []}}
