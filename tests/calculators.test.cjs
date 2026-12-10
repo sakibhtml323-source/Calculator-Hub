@@ -146,7 +146,7 @@ test('formula corrections across construction, education, science and electrical
   close(calc(85, {a:80,b:40,c:90,d:60}).value, 86);
   close(calc(87, {a:80,b:50,c:90,d:50}).value, 100);
   close(calc(99, {a:10,b:5,c:2}).value, 2.5);
-  close(calc(102, {a:6,b:4,c:2}).value, 10);
+  close(calc(105, {a:6,b:4,c:2}).value, 10);
   close(calc(113, {a:2,b:8,c:3}).value, 2);
   close(calc(119, {a:2,b:3,c:9.8}).value, 58.8);
   close(calc(121, {a:12,b:2,c:6}).value, 12);
