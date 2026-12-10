@@ -16,8 +16,8 @@ const close = (actual, expected, tolerance = 1e-6) =>
 
 test('catalog structure and unique routes', () => {
   assert.equal(catalog.length, 300);
-  assert.equal(new Set(catalog.map(x => x.id)).size, 200);
-  assert.equal(new Set(catalog.map(x => x.slug)).size, 200);
+  assert.equal(new Set(catalog.map(x => x.id)).size, 300);
+  assert.equal(new Set(catalog.map(x => x.slug)).size, 300);
   assert.equal(new Set(catalog.map(x => x.category)).size, 30);
   assert.ok(catalog.every(x => x.title && x.slug && x.category));
 });

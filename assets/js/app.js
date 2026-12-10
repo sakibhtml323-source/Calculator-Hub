@@ -395,7 +395,7 @@ case 26: return [
   ()=>{positive(b,'Mean');return result(a/b*100,'% CV')},
   ()=>{positive(b,'Sample size');return result(a/Math.sqrt(b),'standard error')},
   ()=>{positive(c,'Sample size');return result(a*b/Math.sqrt(c),'margin of error')},
-  ()=>{if(c<=0||c>=1)throw Error('Population proportion must be between 0 and 1.');positive(d,'Margin of error');return result(a*a*b*(1-b)/(c*c),'required sample size')},
+  ()=>{if(b<=0||b>=1)throw Error('Population proportion must be between 0 and 1.');positive(c,'Margin of error');return result(a*a*b*(1-b)/(c*c),'required sample size')},
   ()=>{positive(c,'P(B)');return result(a*b/c,'posterior probability')},
   ()=>{positive(b,'Total values');return result(a/b*100,'% percentile rank')},
   ()=>{positive(c,'Standard deviation');return result((a-b)/c,'z-score')},
