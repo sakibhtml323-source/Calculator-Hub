@@ -444,6 +444,19 @@ test('random number calculator respects its inclusive bounds', () => {
   for(let i=0;i<20;i++){const n=calc(10,{a:1,b:10}).value;assert.ok(Number.isInteger(n)&&n>=1&&n<=10,String(n));}
 });
 
+
+test('SEO routes and calculator page assets match the GitHub Pages root', () => {
+  const page=fs.readFileSync('calculator.html','utf8');
+  assert.match(page,/href="assets\/css\/styles\.css"/);
+  assert.match(page,/src="assets\/js\/app\.js"/);
+  assert.doesNotMatch(page,/\.\.\/assets|\.\.\/calculators\.html|\.\.\/categories\.html/);
+  const sitemap=fs.readFileSync('sitemap.xml','utf8');
+  assert.equal((sitemap.match(/<loc>/g)||[]).length,308);
+  for(const item of catalog)assert.ok(sitemap.includes('calculator.html?calc='+item.slug),'Missing sitemap URL for '+item.id);
+  const home=fs.readFileSync('index.html','utf8');
+  assert.match(home,/300 Free Online Calculators/);
+});
+
 test('edge-case validation', () => {
   close(calc(9, {a:1.2345,b:2}).value, 1.23);
   assert.throws(() => calc(9, {a:1.2345,b:13}), /0 to 12/);
