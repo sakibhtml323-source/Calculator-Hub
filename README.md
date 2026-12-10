@@ -1,35 +1,35 @@
 # Calculator Hub
 
-A static, browser-based calculator directory. Hosted content is served from GitHub Pages; calculations run locally in the browser. No backend or account is required.
+Static browser-based calculator directory. Calculations run locally; no backend or account is required.
 
-## Status and scope
+## Current build status
 
-This implementation provides a data-driven catalog of 200 calculators in 20 categories. Calculator routing uses `calculator.html?calc=<slug>` to work on GitHub Pages without server rewrites. The calculators are estimates where unit conventions or real-world assumptions vary; check each tool's displayed field units. Health, finance, engineering and agricultural tools are informational, not professional advice.
+The active expansion branch contains **510 calculators across 51 categories**. Each calculator has a distinct catalog ID and route slug. The 10,000-calculator target remains in progress and is not published on the default branch.
 
 ## Run locally
 
-Open `index.html` in a browser, or serve this directory with any static file server. No build step or runtime dependency is required. Search, category browsing and calculator links are client-side.
+Open `index.html` in a browser or serve the directory with a static file server. No build step or runtime dependency is required.
 
 ## GitHub Pages
 
 1. Open repository **Settings → Pages**.
 2. Select **Deploy from a branch**, branch `main`, folder `/ (root)`, then save.
-3. Wait for Pages to publish. The project is intended to work under the `/Calculator-Hub/` repository path; all navigation links are relative to the current document.
-4. If using a custom domain, change the canonical metadata and sitemap URL to the site's actual public origin.
+3. The site uses root-level assets and query-based calculator routes for GitHub Pages project hosting.
+4. Update canonical metadata and sitemap URLs if using a custom domain.
 
-## Files
+## Key files
 
-- `index.html`, `calculators.html`, `categories.html`: home, searchable directory and categories.
-- `calculator.html?calc=slug`: shared calculator page; each slug is a distinct tool route.
-- `assets/js/app.js`: catalog, validation, calculation logic and UI.
-- `assets/css/styles.css`: responsive styles and theme.
-- `tests.html`: in-browser static calculation regression checks. Open it directly to run the included checks.
+- `index.html`, `calculators.html`, `categories.html`: home, directory, and category browsing.
+- `calculator.html?calc=slug`: shared calculator page with unique slugs.
+- `assets/js/app.js`: catalog, validation, calculation logic, and UI.
+- `tests.html`: browser-side regression page.
+- `tests/calculators.test.cjs`: Node.js expected-value and regression tests.
+- `.github/workflows/calculator-tests.yml`: CI workflow.
+- `BUILD-STATUS.md`: current scope and validation limitations.
 - `sitemap.xml`, `robots.txt`: crawl metadata.
 
-## Privacy and limitations
+## Testing and limitations
 
-Inputs are processed locally. The app persists only recent calculator IDs and display preference in local storage; it does not persist entered values. Browser storage may be unavailable, in which case those optional features may not persist. Results should not replace professional medical, financial, construction, or electrical advice.
+GitHub Actions tests representative expected values for each catalog ID, smoke-executes every calculator, and checks selected invalid inputs and SEO routes. Representative tests are not exhaustive proof across all inputs, units, or assumptions. Browser testing and domain review remain necessary. Health, finance, engineering, and real-world estimates are informational, not professional advice.
 
-## Testing
-
-Open `tests.html` in a browser and inspect the pass/fail summary. The checks are source-controlled but have not been executed by the GitHub file-editing tools used to create this repository. Do not treat documented tests as passed until run in a browser.
+Inputs are processed locally. Optional history and preferences use browser local storage; entered values are not intentionally saved.
