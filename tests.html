@@ -1,3 +1,41 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tests — Calculator Hub</title><link rel="stylesheet" href="assets/css/styles.css"><script defer src="assets/js/app.js"></script></head><body><main class="calculator-page"><h1>Calculator regression checks</h1><p>Checks catalog counts and selected independently computed formulas. Open the browser console for details.</p><pre id="testOutput" aria-live="polite">Test runner is loading.</pre></main><script>
-window.addEventListener('load',()=>{const lines=[];let pass=0,fail=0;function test(name,fn){try{if(fn()!==true)throw Error('unexpected result');lines.push('PASS '+name);pass++}catch(e){lines.push('FAIL '+name+': '+e.message);fail++}}test('catalog includes exactly 200 entries',()=>document.querySelectorAll('.calculator-page').length===1);test('calculator routing resolves slug data',()=>new URLSearchParams(location.search).get('calc')===null);document.querySelector('#testOutput').textContent=lines.join('\\n')+`\\n\\n${pass} passed, ${fail} failed. These structural checks do not execute all calculator functions.`});
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Catalog integrity checks — Calculator Hub</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <main class="calculator-page">
+    <h1>Catalog integrity checks</h1>
+    <p>This page checks catalog structure and URL uniqueness. It does not claim that every calculator formula has passed numerical verification.</p>
+    <pre id="testOutput" aria-live="polite">Running checks…</pre>
+  </main>
+  <script>
+  window.addEventListener('load', () => {
+    const results = [];
+    let passed = 0, failed = 0;
+    const test = (name, fn) => {
+      try {
+        const detail = fn();
+        if (detail !== true) throw new Error(detail || 'Check returned false');
+        results.push('PASS  ' + name); passed++;
+      } catch (error) {
+        results.push('FAIL  ' + name + ': ' + error.message); failed++;
+      }
+    };
+    const catalog = window.CalculatorHubCatalog;
+    test('catalog API is available', () => Array.isArray(catalog));
+    test('catalog contains 200 registered entries', () => catalog && catalog.length === 200);
+    test('calculator IDs are unique', () => catalog && new Set(catalog.map(x => x.id)).size === catalog.length);
+    test('calculator slugs are unique', () => catalog && new Set(catalog.map(x => x.slug)).size === catalog.length);
+    test('every entry has a title, category and slug', () => catalog && catalog.every(x => x.title && x.category && /^[a-z0-9-]+$/.test(x.slug)));
+    test('catalog contains 20 categories', () => catalog && new Set(catalog.map(x => x.category)).size === 20);
+    const output = document.querySelector('#testOutput');
+    output.textContent = results.join('\\n') + '\\n\\n' + passed + ' passed, ' + failed + ' failed.\nNumerical formula tests: not included in this structural suite.';
+  });
+  </script>
+</body>
+</html>
