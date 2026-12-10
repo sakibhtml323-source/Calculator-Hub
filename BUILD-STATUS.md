@@ -1,27 +1,23 @@
 # 10,000-calculator build status
 
-## Current verified scope
-- Baseline registry: 200 calculators in 20 categories.
-- Unique route slugs include each stable registry ID.
-- Catalog integrity checks cover count, unique IDs/slugs, metadata, and category count.
-- The app exposes a read-only catalog and calculation function for regression testing.
-- Input parsing preserves text, date, list, and unit fields by calculator ID.
-- Binary, hexadecimal, and octal arithmetic supports +, -, *, and integer division with strict digit validation and BigInt arithmetic.
-- Empty form inputs are rejected; non-finite numeric results are blocked.
-- Polynomial differentiation and definite integration use descending-power coefficients and the selected interval.
+## Current scope
+- 200 registered calculators across 20 categories.
+- Unique routes, catalog test API, and ID-specific raw-input parsing.
+- Empty required fields are rejected; non-finite numeric results are blocked.
+- Binary, hexadecimal, and octal arithmetic uses strict digit validation and BigInt operations.
+- Corrected multiple formulas that had mistakenly used the category index instead of a calculator's third input, including salary, construction, weighted grades, geometry, electricity cost, travel, cooking, agriculture, and lifestyle tools.
+- Corrected savings/interest, polynomial differentiation/integration, body-fat RFM and ideal-weight calculations.
 
-## Automated coverage
-A Node.js built-in test suite covers selected known-answer cases across multiple categories. GitHub Actions is configured to run it for pull requests and pushes. This suite is not exhaustive.
+## Tests
+- Added Node's built-in test runner and GitHub Actions workflow.
+- The suite includes selected known-answer checks across the categories. It still needs to be executed in CI and expanded to cover all 200 tools.
 
-## Important limitations
-- The suite does not certify all 200 formulas or every boundary condition.
-- Several existing formulas, labels, assumptions, and input models still require calculator-by-calculator review.
-- The 10,000-tool target is not complete and must not be advertised as complete until 10,000 genuinely distinct calculators and their numerical tests exist.
+## Limitations
+- These corrections do not mean all 200 calculators are fully verified.
+- Some calculators still need formula/field review, clear units, range validation, and independent expected-value tests.
+- The 10,000-calculator target is not complete. Do not advertise 10,000 until 10,000 distinct, tested calculators exist.
 
-## Next stages
-1. Run CI and fix all regression failures.
-2. Audit every existing calculator's formula, field labels, units, boundary conditions, and expected result.
-3. Replace placeholder descriptions and formula labels with explicit methods and assumptions.
-4. Add distinct calculators in reviewed batches with expected-value and invalid-input tests.
-5. Generate routes, category navigation, metadata, and sitemap from the verified registry.
-6. Run browser, accessibility, mobile, and GitHub Pages deployment checks before release.
+## Next
+1. Execute CI and fix test failures.
+2. Continue per-calculator formula audit and add one expected-value test for every calculator.
+3. Add new tools only in tested batches, then generate routes, sitemap, and SEO metadata from the verified registry.

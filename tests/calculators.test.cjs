@@ -40,10 +40,10 @@ test('basic mathematics', () => {
 });
 
 test('finance and business arithmetic', () => {
-  close(calc(11, {a: 1000, b: 5, c: 2, d: 12}).value, 104.941335);
+  close(calc(11, {a: 1000, b: 5, c: 2, d: 12}).value, 808.7259495826);
   close(calc(12, {a: 1000, b: 5, c: 2}).value, 100);
-  close(calc(29, {a: 100, b: 80}).value, -20);
-  close(calc(25, {a: 1000, b: 10}).value, 1100);
+  close(calc(29, {a: 100, b: 10}).value, 10);
+  close(calc(25, {a: 20, b: 100}).value, 20);
 });
 
 test('health calculations', () => {
@@ -113,4 +113,40 @@ test('matrix input and quadratic equation', () => {
 
 test('invalid inputs do not silently produce invalid network results', () => {
   assert.throws(() => calc(135, {aRaw: '999.1.1.1', bRaw: '24'}), /valid IPv4/);
+});
+
+test('corrected salary, construction, education and home formulas', () => {
+  close(calc(31, {a: 20, b: 40, c: 52}).value, 41600);
+  close(calc(33, {a: 52000, b: 40, c: 52}).value, 25);
+  close(calc(37, {a: 52000, b: 40, c: 52, d: 10}).value, 27.5);
+  close(calc(71, {a: 5, b: 3, c: 10, d: 2}).value, 3);
+  close(calc(72, {a: 4, b: 5, c: 2, d: 10}).value, 11);
+  close(calc(75, {a: 10, b: 0.5, c: 10}).value, 22);
+  close(calc(85, {a: 80, b: 40, c: 90, d: 60}).value, 86);
+  close(calc(87, {a: 80, b: 50, c: 90, d: 50}).value, 100);
+});
+test('corrected geometry, electrical, travel, food and agriculture formulas', () => {
+  close(calc(106, {a: 6, b: 2}).value, 24);
+  close(calc(126, {a: 1000, b: 2, c: 10, d: 30}).value, 600);
+  close(calc(151, {a: 300, b: 10, c: 120}).value, 3600);
+  close(calc(153, {a: 300, b: 500, c: 100}).value, 600);
+  close(calc(156, {a: 12000, b: 2000, c: 0, d: 100}).value, 100);
+  close(calc(161, {a: 2, b: 4, c: 3}).value, 6);
+  close(calc(163, {a: 100, b: 10, c: 20}).value, 12);
+  close(calc(166, {a: 100, b: 2, c: 3}).value, 150);
+  close(calc(167, {a: 2, b: 4, c: 3}).value, 6);
+  close(calc(168, {a: 100, b: 20, c: 5}).value, 200);
+  close(calc(172, {a: 10, b: 100, c: 80}).value, 1250);
+  close(calc(175, {a: 10, b: 10, c: 80}).value, 1250);
+  close(calc(180, {a: 10, b: 5, c: 20}).value, 30);
+});
+test('corrected lifestyle formulas', () => {
+  close(calc(191, {a: 1000, b: 200, c: 4}).value, 300);
+  close(calc(194, {a: 100, b: 10, c: 2}).value, 55);
+  close(calc(197, {a: 1, b: 6}).value, 1/6);
+  close(calc(200, {a: 1000, b: 200, c: 100}).value, 8);
+});
+test('corrected body-fat and ideal-weight formulas', () => {
+  close(calc(44, {a: 90, b: 180, c: 1}).value, 64-20*2);
+  close(calc(45, {a: 180, b: 1}).value, 22*1.8*1.8);
 });
