@@ -182,7 +182,7 @@ test('edge-case validation', () => {
   close(calc(9, {a:1.2345,b:2}).value, 1.23);
   assert.throws(() => calc(9, {a:1.2345,b:13}), /0 to 12/);
   assert.throws(() => calc(4, {a:1,b:2,c:1,d:0}), /Fraction denominators/);
-  assert.throws(() => calc(11, {a:1000,b:5,c:0,d:10}), /Compounds per year/);
+  assert.throws(() => calc(11, {a:1000,b:5,c:2,d:0}), /Compounds per year/);
   assert.throws(() => calc(99, {a:10,b:5,c:0}), /Standard deviation/);
   assert.throws(() => calc(106, {a:2,b:4}), /at least 3 sides/);
   assert.throws(() => calc(184, {a:10,b:1}), /base cannot equal 1/);
