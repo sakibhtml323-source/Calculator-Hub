@@ -93,12 +93,12 @@ test('digital arithmetic validates digits and performs requested operation', () 
 });
 
 test('network, marketing, travel and food examples', () => {
-  assert.equal(calc(135, {aRaw: '192.168.1.10', bRaw: '24'}).value, '192.168.1.0 /24');
+  assert.equal(calc(135, {aRaw: '192.168.1.10', bRaw: '24'}).value, '192.168.1.0 /24');\n  assert.equal(calc(136, {aRaw: '192.168.1.10', bRaw: '255.255.255.0'}).value, '192.168.1.0 /24');\n  assert.throws(() => calc(136, {aRaw: '192.168.1.10', bRaw: '255.0.255.0'}), /contiguous/);
   close(calc(141, {a: 5, b: 100}).value, 5);
   close(calc(152, {a: 300, b: 30}).value, 10);
   close(calc(162, {a: 1, bRaw: 'cup', cRaw: 'ml'}).value, 236.588);
   close(calc(165, {a: 100, bRaw: 'C', cRaw: 'F'}).value, 212);
-  close(calc(169, {a: 1, bRaw: 'cup', cRaw: 'ml'}).value, 240);
+  close(calc(169, {a: 1, bRaw: 'cup', cRaw: 'ml'}).value, 240);\n  close(calc(169, {a: 28.3495, bRaw: 'oz', cRaw: 'g'}).value, 28.3495);\n  assert.throws(() => calc(169, {a: 1, bRaw: 'g', cRaw: 'ml'}), /density/);
 });
 
 test('advanced polynomial calculations use descending-power coefficients', () => {
@@ -137,7 +137,7 @@ test('corrected geometry, electrical, travel, food and agriculture formulas', ()
   close(calc(167, {a: 2, b: 4, c: 3}).value, 6);
   close(calc(168, {a: 100, b: 20, c: 5}).value, 200);
   close(calc(172, {a: 10, b: 100, c: 80}).value, 1250);
-  close(calc(175, {a: 10, b: 10, c: 80}).value, 1250);
+  close(calc(175, {a: 10, b: 10, c: 80}).value, 125);
   close(calc(180, {a: 10, b: 5, c: 20}).value, 30);
 });
 test('corrected lifestyle formulas', () => {
