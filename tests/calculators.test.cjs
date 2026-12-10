@@ -105,12 +105,77 @@ test('marketing, travel, food, agriculture and lifestyle', () => {
   close(calc(191, {a:1000,b:200,c:4}).value, 300);
   close(calc(194, {a:100,b:10,c:2}).value, 55);
   close(calc(197, {a:1,b:6}).value, 1/6);
-  close(calc(200, {a:1000,b:200,c:100}).value, 8);
+  close(calc(200, {a:200,b:1000,c:100}).value, 8);
 });
 test('polynomial and matrix calculations', () => {
   close(calc(187, {aRaw:'1,2',b:3}).value, 1);
   close(calc(188, {aRaw:'1,0',b:0,c:2,d:10}).value, 2);
   assert.equal(calc(186, {aRaw:'1,2,3,4',bRaw:'5,6,7,8'}).value, '6, 8; 10, 12');
+});
+
+
+test('formula corrections across finance, business, salary and dates', () => {
+  close(calc(11, {a:1000,b:5,c:2,d:12}).value, 1000*(Math.pow(1+0.05/12,24)-1));
+  close(calc(12, {a:1000,b:5,c:2}).value, 100);
+  close(calc(13, {a:12000,b:0,c:12}).value, 1000);
+  close(calc(14, {a:12000,b:0,c:12}).value, 1000);
+  close(calc(15, {a:100000,b:20000,c:0,d:20}).value, 80000/240);
+  close(calc(17, {a:1000,b:100,c:12,d:12}).value, 1000*Math.pow(1.01,12)+100*(Math.pow(1.01,12)-1)/.01);
+  close(calc(18, {a:1000,b:5,c:2}).value, 1000/1.05**2);
+  close(calc(26, {a:1000,b:10,c:4}).value, 1000/6);
+  close(calc(31, {a:20,b:40,c:52}).value, 41600);
+  close(calc(32, {a:20,b:40,c:52}).value, 41600);
+  close(calc(33, {a:52000,b:40,c:52}).value, 25);
+  close(calc(34, {a:20,b:40,c:5,d:1.5}).value, 950);
+  close(calc(35, {a:1000,b:10,c:50}).value, 850);
+  close(calc(37, {a:52000,b:40,c:52,d:10}).value, 27.5);
+  close(calc(38, {a:52000,b:10,c:5}).value, 59800);
+  close(calc(39, {a:9,b:17,c:1}).value, 7);
+  close(calc(54, {a:1,b:30,c:2,d:15}).value, 3.75);
+  close(calc(60, {a:12,b:5,c:2}).value, 9);
+});
+test('formula corrections across construction, education, science and electrical', () => {
+  close(calc(71, {a:5,b:3,c:10,d:2}).value, 3);
+  close(calc(72, {a:4,b:5,c:2,d:10}).value, 11);
+  close(calc(73, {a:4,b:5,c:2}).value, 40);
+  close(calc(74, {a:10,b:50,c:10}).value, 550);
+  close(calc(75, {a:10,b:.5,c:10}).value, 22);
+  close(calc(76, {a:10,b:1.2,c:10}).value, 13.2);
+  close(calc(77, {a:10,b:3,c:2}).value, 28);
+  close(calc(79, {a:10,b:2,c:10}).value, 6);
+  close(calc(85, {a:80,b:40,c:90,d:60}).value, 86);
+  close(calc(87, {a:80,b:50,c:90,d:50}).value, 100);
+  close(calc(99, {a:10,b:5,c:2}).value, 2.5);
+  close(calc(102, {a:6,b:4,c:2}).value, 10);
+  close(calc(113, {a:2,b:8,c:3}).value, 2);
+  close(calc(119, {a:2,b:3,c:9.8}).value, 58.8);
+  close(calc(121, {a:12,b:2,c:6}).value, 12);
+  close(calc(126, {a:1000,b:2,c:.1,d:30}).value, 6);
+});
+test('formula corrections across travel, food, agriculture and lifestyle', () => {
+  close(calc(151, {a:300,b:10,c:120}).value, 3600);
+  close(calc(156, {a:12000,b:2000,c:0,d:10}).value, 1000);
+  close(calc(157, {a:10000,b:10,c:2}).value, 8100);
+  close(calc(161, {a:2,b:4,c:3}).value, 6);
+  close(calc(163, {a:100,b:2,c:10}).value, 55);
+  close(calc(166, {a:10,b:2,c:3}).value, 15);
+  close(calc(167, {a:2,b:4,c:3}).value, 6);
+  close(calc(168, {a:100,b:10,c:5}).value, 150);
+  close(calc(172, {a:10,b:100,c:80}).value, 1250);
+  close(calc(175, {a:10,b:10,c:80}).value, 125);
+  close(calc(177, {a:2,b:3,c:4}).value, 24);
+  close(calc(180, {a:100,b:2,c:50}).value, 150);
+  close(calc(183, {a:1,b:-3,c:2}).value, 2);
+  close(calc(188, {aRaw:'1,0',b:0,c:2,d:10}).value, 2);
+  close(calc(191, {a:1000,b:200,c:4}).value, 300);
+  close(calc(194, {a:100,b:10,c:2}).value, 55);
+  close(calc(200, {a:200,b:1000,c:100}).value, 8);
+});
+test('corrected formulas reject invalid divisors and impossible ranges', () => {
+  assert.throws(() => calc(26, {a:100,b:5,c:5}), /exceed variable cost/);
+  assert.throws(() => calc(99, {a:10,b:5,c:0}), /Standard deviation/);
+  assert.throws(() => calc(172, {a:10,b:100,c:0}), /Germination rate/);
+  assert.throws(() => calc(175, {a:10,b:10,c:0}), /Irrigation efficiency/);
 });
 
 test('edge-case validation', () => {
