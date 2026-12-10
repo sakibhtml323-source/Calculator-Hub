@@ -4,7 +4,9 @@ A static, browser-based calculator directory. Hosted content is served from GitH
 
 ## Status and scope
 
-This implementation provides a data-driven catalog of 200 calculators in 20 categories. Calculator routing uses `calculator.html?calc=<slug>` to work on GitHub Pages without server rewrites. The calculators are estimates where unit conventions or real-world assumptions vary; check each tool's displayed field units. Health, finance, engineering and agricultural tools are informational, not professional advice.
+The current build branch contains **300 calculators across 30 categories**. Calculator routing uses `calculator.html?calc=<slug>` to work on GitHub Pages without server rewrites. Each calculator has a distinct catalog ID and route slug. Results are estimates where unit conventions or real-world assumptions vary; check each tool's displayed field units. Health, finance, engineering and agricultural tools are informational, not professional advice.
+
+The 10,000-calculator expansion is in progress. The current 300-tool catalog is not yet 10,000 tools and is not published on the default branch.
 
 ## Run locally
 
@@ -23,7 +25,10 @@ Open `index.html` in a browser, or serve this directory with any static file ser
 - `calculator.html?calc=slug`: shared calculator page; each slug is a distinct tool route.
 - `assets/js/app.js`: catalog, validation, calculation logic and UI.
 - `assets/css/styles.css`: responsive styles and theme.
-- `tests.html`: in-browser static calculation regression checks. Open it directly to run the included checks.
+- `tests.html`: in-browser regression page; it should still be run in a real browser before release.
+- `tests/calculators.test.cjs`: Node.js regression suite with expected-value checks for all 300 calculator IDs.
+- `.github/workflows/calculator-tests.yml`: GitHub Actions test workflow.
+- `BUILD-STATUS.md`: current scope, validation results and remaining limitations.
 - `sitemap.xml`, `robots.txt`: crawl metadata.
 
 ## Privacy and limitations
@@ -32,4 +37,4 @@ Inputs are processed locally. The app persists only recent calculator IDs and di
 
 ## Testing
 
-Open `tests.html` in a browser and inspect the pass/fail summary. The checks are source-controlled but have not been executed by the GitHub file-editing tools used to create this repository. Do not treat documented tests as passed until run in a browser.
+The Node.js suite is run by GitHub Actions. The latest successful run on this branch is **47/47 test groups passed** (run #49), including representative expected-value tests and smoke execution for all 300 calculator IDs. One expected-value case per calculator is not exhaustive testing of every input, unit, edge case or real-world assumption. The separate `tests.html` page still requires manual browser verification.

@@ -1,9 +1,10 @@
 # 10,000-calculator build status
 
 ## Current scope
-- 200 calculators across 20 categories, with stable unique route slugs.
+- **300 calculators across 30 categories**, with stable unique route slugs.
 - Testable calculation API; numeric and raw text/date/unit/list inputs are mapped explicitly.
-- Corrected input mapping and formulas across finance, business, salary, health, dates, construction, education, statistics, geometry, physics, electrical, digital, travel, cooking, agriculture, advanced mathematics, and lifestyle.
+- Corrected input mapping and formulas across the original 200 calculators.
+- Added 100 new tools across chemistry, astronomy, mechanical engineering, renewable energy, real estate, logistics, advanced statistics, sports, manufacturing, and investing.
 - Binary, hexadecimal, and octal arithmetic supports +, -, *, and integer division.
 - IPv4 subnetting accepts CIDR prefixes and contiguous dotted masks.
 - Kitchen mass and volume units are separated; density-dependent conversions are rejected.
@@ -11,9 +12,9 @@
 - Calorie and macro outputs refined; algebra expression evaluation is distinct from linear equation solving.
 
 ## Automated validation
-- Latest GitHub Actions run: **37/37 test groups passed**, run #41.
-- Independent representative expected-value checks now cover **all 200 calculator IDs**, grouped by the 20 catalog categories.
-- A separate representative-input smoke test invokes all 200 IDs and checks for usable results and finite numeric outputs.
+- Latest GitHub Actions run: **47/47 test groups passed**, run #49.
+- Representative expected-value checks cover **all 300 calculator IDs**, grouped across all 30 categories.
+- A separate smoke test invokes all 300 IDs and checks for usable results and finite numeric outputs.
 - Additional invalid-input and edge-case checks cover denominators, rates, probabilities, standard deviations, polygons, logarithms, subnet masks, and quadratic equations.
 
 ## Limitations
