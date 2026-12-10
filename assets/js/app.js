@@ -23,6 +23,20 @@ const groups = [
 ['Advanced Mathematics','Algebra Calculator|Equation Solver|Quadratic Equation Calculator|Logarithm Calculator|Exponent Calculator|Matrix Calculator|Derivative Calculator|Integral Calculator|Trigonometry Calculator|Scientific Notation Calculator'],
 ['Everyday & Lifestyle','Rent Split Calculator|Household Budget Calculator|Grocery Budget Calculator|Tip Calculator|Wedding Budget Calculator|Pet Age Calculator|Lottery Probability Calculator|Subscription Cost Calculator|Net Worth Calculator|Savings Goal Calculator']
 ];
+
+groups.push(
+['Chemistry & Laboratory','Molarity Calculator|Dilution Final Volume Calculator|pH Calculator|pOH Calculator|PPM Concentration Calculator|Mass Concentration Calculator|Ideal Gas Pressure Calculator|Ideal Gas Volume Calculator|Percent Yield Calculator|Beer-Lambert Absorbance Calculator'],
+['Astronomy & Space','Light Travel Time Calculator|Redshift Calculator|Hubble Distance Calculator|Orbital Velocity Calculator|Escape Velocity Calculator|Orbital Period Calculator|Angular Size Calculator|Telescope Magnification Calculator|Parallax Distance Calculator|Stellar Luminosity Calculator'],
+['Mechanical Engineering','Torque Calculator|Angular Velocity Calculator|Rotational Kinetic Energy Calculator|Mechanical Stress Calculator|Strain Calculator|Young Modulus Calculator|Pressure Calculator|Hydraulic Force Calculator|Mechanical Advantage Calculator|Mechanical Efficiency Calculator'],
+['Renewable Energy','Solar Panel Power Calculator|Daily Solar Energy Calculator|Battery Capacity Calculator|Battery Runtime Calculator|Wind Turbine Power Calculator|Wind Rotor Area Calculator|Solar System Size Calculator|CO2 Avoided Calculator|EV Charging Time Calculator|EV Charging Cost Calculator'],
+['Real Estate','Gross Rental Yield Calculator|Capitalization Rate Calculator|Cash-on-Cash Return Calculator|Property Price per Sq Ft Calculator|Rent per Sq Ft Calculator|Property Appreciation CAGR Calculator|Down Payment Amount Calculator|Loan-to-Value Calculator|Debt Service Coverage Ratio Calculator|Gross Rent Multiplier Calculator'],
+['Logistics & Shipping','Volumetric Weight Calculator|Dimensional Weight Calculator|Cube Utilization Calculator|Shipping Cost Calculator|Pallet Count Calculator|Shipment Volume Calculator|Fuel Surcharge Calculator|Delivery Time Calculator|Inventory Turnover Calculator|Reorder Point Calculator'],
+['Advanced Statistics','Binomial Probability Calculator|Expected Value Calculator|Coefficient of Variation Calculator|Standard Error Calculator|Margin of Error Calculator|Sample Size Calculator|Bayes Theorem Calculator|Percentile Rank Calculator|Normal Z-Score Calculator|Poisson Probability Calculator'],
+['Sports & Fitness','Running Pace Calculator|Running Speed Calculator|Cooper Test VO2 Max Calculator|Target Heart Rate Calculator|One Rep Max Calculator|MET Calorie Burn Calculator|Swimming Pace Calculator|Jump Height Calculator|Body Surface Area Calculator|Cycling Speed Calculator'],
+['Manufacturing & Quality','Overall Equipment Effectiveness Calculator|Defect Rate Calculator|First Pass Yield Calculator|Scrap Rate Calculator|Production Rate Calculator|Cycle Time Calculator|Takt Time Calculator|Capacity Utilization Calculator|Material Yield Calculator|Cost per Unit Calculator'],
+['Finance & Investing','CAGR Calculator|Dividend Yield Calculator|Earnings per Share Calculator|Price-to-Earnings Ratio Calculator|Return on Investment Calculator|Investment Payback Period Calculator|Future Value Calculator|Present Value Calculator|Real Return Calculator|Rule of 72 Calculator']
+);
+
 const slugify = s => s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const categories = groups.map((g,i)=>({id:`cat-${i+1}`,name:g[0],slug:slugify(g[0]),description:`Practical ${g[0].toLowerCase()} tools with clear assumptions and instant results.`,items:g[1].split('|')}));
 const calculators=[]; categories.forEach((c,ci)=>c.items.forEach((title,j)=>calculators.push({id:ci*10+j+1,slug:`${slugify(title)}-${ci*10+j+1}`,title,category:c.name,categoryId:c.id,description:`Calculate ${title.replace(/ Calculator| Converter/,'').toLowerCase()} values using the inputs and method shown below.`,keywords:`${title} ${c.name} ${title.toLowerCase().replace(' calculator','')}`,formula:`${c.name} calculation; see the method and assumptions displayed with the result.`,categoryIndex:ci,itemIndex:j})));
@@ -49,6 +63,20 @@ const fieldDefs = [
 [['Area (m2)','Application rate (g/m2)'],['Area (m2)','Seeds per m2','Germination (%)'],['Bed width (m)','Plant spacing (m)'],['Length (m)','Width (m)'],['Area (m2)','Water depth (mm)','Efficiency (%)'],['Area (ha)','Yield per ha'],['Length (m)','Width (m)','Depth (m)'],['Area (m2)','Depth (cm)'],['Concentrate (ml)','Target dilution (1:n)'],['Yield (kg)','Selling price per kg','Costs']],
 [['Coefficient a','Coefficient b','Value x'],['Coefficient a','Coefficient b'],['a','b','c'],['Value','Base'],['Base','Exponent'],['Matrix A (2x2: a,b,c,d)','Matrix B (2x2: a,b,c,d)'],['Polynomial coefficients (descending powers)','x'],['Polynomial coefficients (descending powers)','Lower x','Upper x','Intervals'],['Angle (degrees)'],['Value']]
 ];
+
+fieldDefs.push(
+[['Moles of solute (mol)','Solution volume (L)'],['Stock concentration','Stock volume (L)','Target concentration'],['Hydrogen ion concentration (mol/L)'],['Hydroxide ion concentration (mol/L)'],['Solute mass (mg)','Solution volume (L)'],['Solute mass (g)','Solution volume (L)'],['Moles (mol)','Temperature (K)','Volume (L)'],['Moles (mol)','Temperature (K)','Pressure (atm)'],['Actual yield','Theoretical yield'],['Molar absorptivity','Concentration (mol/L)','Path length (cm)']],
+[['Distance (km)','Light speed (km/s)'],['Observed wavelength','Rest wavelength'],['Recession velocity (km/s)','Hubble constant (km/s/Mpc)'],['Central mass (kg)','Orbital radius (m)'],['Central mass (kg)','Distance from center (m)'],['Central mass (kg)','Orbital radius (m)'],['Physical size (m)','Distance (m)'],['Telescope focal length (mm)','Eyepiece focal length (mm)'],['Parallax angle (arcseconds)'],['Flux (W/m2)','Distance (m)']],
+[['Force (N)','Lever arm (m)'],['Rotation speed (RPM)'],['Moment of inertia (kg m2)','Angular velocity (rad/s)'],['Force (N)','Area (m2)'],['Change in length (m)','Original length (m)'],['Stress (Pa)','Strain'],['Force (N)','Area (m2)'],['Input force (N)','Output piston area (m2)','Input piston area (m2)'],['Output force (N)','Input force (N)'],['Useful output work (J)','Input work (J)']],
+[['Irradiance (W/m2)','Panel area (m2)','Efficiency (%)'],['Panel power (kW)','Peak sun hours'],['Battery energy (Wh)','Voltage (V)'],['Battery energy (Wh)','Depth of discharge (%)','Efficiency (%)','Load (W)'],['Air density (kg/m3)','Rotor area (m2)','Wind speed (m/s)','Power coefficient'],['Rotor radius (m)'],['Daily energy use (kWh)','Peak sun hours'],['Energy generated (kWh)','CO2 factor (kg/kWh)'],['Battery capacity (kWh)','Charger power (kW)'],['Battery energy (kWh)','Electricity price per kWh']],
+[['Monthly rent','Property value'],['Net operating income','Property value'],['Annual cash flow','Cash invested'],['Property price','Floor area (sq ft)'],['Monthly rent','Floor area (sq ft)'],['Initial property value','Final property value','Years'],['Purchase price','Down payment (%)'],['Loan amount','Property value'],['Net operating income','Annual debt service'],['Property value','Annual gross rent']],
+[['Length (cm)','Width (cm)','Height (cm)','Divisor'],['Length (in)','Width (in)','Height (in)','Divisor'],['Loaded volume','Container capacity'],['Chargeable weight','Rate per weight unit','Base fee'],['Total boxes','Boxes per pallet'],['Package length (cm)','Package width (cm)','Package height (cm)','Package quantity'],['Base freight cost','Fuel surcharge (%)'],['Distance (km)','Average speed (km/h)','Handling time (hours)'],['Cost of goods sold','Average inventory'],['Daily demand','Lead time (days)','Safety stock']],
+[['Trials (n)','Successes (k)','Success probability (0–1)'],['Outcome A','Probability A','Outcome B','Probability B'],['Standard deviation','Mean'],['Standard deviation','Sample size'],['Z value','Standard deviation','Sample size'],['Z value','Population proportion','Margin of error'],['P(B given A)','P(A)','P(B)'],['Values below score','Total values'],['Value','Mean','Standard deviation'],['Average event rate','Event count (k)']],
+[['Time (minutes)','Distance (km)'],['Distance (km)','Time (hours)'],['Distance in Cooper test (m)'],['Age (years)','Resting heart rate','Intensity (%)'],['Lift weight (kg)','Repetitions'],['MET value','Body weight (kg)','Duration (minutes)'],['Swim time (seconds)','Distance (meters)'],['Flight time (seconds)'],['Height (cm)','Weight (kg)'],['Cycling distance (km)','Time (hours)']],
+[['Availability (%)','Performance (%)','Quality (%)'],['Defective units','Total units'],['Good units','Total units'],['Scrap units','Input units'],['Units produced','Time (hours)'],['Total production time (seconds)','Units produced'],['Available production time (minutes)','Customer demand (units)'],['Actual output','Design capacity'],['Good output mass','Input material mass'],['Total production cost','Units produced']],
+[['Initial investment value','Final value','Years'],['Annual dividend per share','Share price'],['Net income','Shares outstanding'],['Share price','Earnings per share'],['Net profit','Investment cost'],['Initial investment','Annual cash flow'],['Present value','Annual rate (%)','Years'],['Future value','Annual rate (%)','Years'],['Nominal return (%)','Inflation rate (%)'],['Annual interest rate (%)']]
+);
+
 const money=(n)=>Number.isFinite(n)?Number(n.toFixed(6)):n;
 const nums=s=>{const parts=String(s).split(',');if(!parts.length||parts.some(x=>!x.trim()))throw Error('Enter a comma-separated list of numbers without empty items.');const values=parts.map(x=>Number(x.trim()));if(values.some(x=>!Number.isFinite(x)))throw Error('Every list item must be a valid finite number.');return values};
 const parseDate=s=>{const d=new Date(`${s}T00:00:00Z`);if(!/^\d{4}-\d{2}-\d{2}$/.test(s)||Number.isNaN(+d)||d.toISOString().slice(0,10)!==s)throw Error('Enter a valid date in YYYY-MM-DD format.');return d};
@@ -287,6 +315,127 @@ case 19: return [
   ()=>result(a*b,'total cost'),
   ()=>result(a-b,'assets minus liabilities'),
   ()=>{positive(c,'Monthly savings');return result(Math.max(0,(b-a)/c),'months to goal')}
+][i]();
+
+case 20: return [
+  ()=>{positive(b,'Solution volume');return result(a/b,'mol/L')},
+  ()=>{positive(c,'Target concentration');return result(a*b/c,'L final solution')},
+  ()=>{positive(a,'Hydrogen ion concentration');return result(-Math.log10(a),'pH')},
+  ()=>{positive(a,'Hydroxide ion concentration');return result(-Math.log10(a),'pOH')},
+  ()=>{positive(b,'Solution volume');return result(a/b,'ppm (mg/L)')},
+  ()=>{positive(b,'Solution volume');return result(a/b,'g/L')},
+  ()=>{positive(c,'Volume');return result(a*.082057*b/c,'atm')},
+  ()=>{positive(c,'Pressure');return result(a*.082057*b/c,'L')},
+  ()=>{positive(b,'Theoretical yield');return result(a/b*100,'% yield')},
+  ()=>result(a*b*c,'absorbance')
+][i]();
+case 21: return [
+  ()=>{positive(b,'Light speed');return result(a/b,'seconds')},
+  ()=>{positive(b,'Rest wavelength');return result((a-b)/b,'redshift z')},
+  ()=>{positive(b,'Hubble constant');return result(a/b,'Mpc')},
+  ()=>{positive(b,'Orbital radius');return result(Math.sqrt(6.67430e-11*a/b),'m/s')},
+  ()=>{positive(b,'Distance from center');return result(Math.sqrt(2*6.67430e-11*a/b),'m/s')},
+  ()=>{positive(a,'Central mass');positive(b,'Orbital radius');return result(2*Math.PI*Math.sqrt(Math.pow(b,3)/(6.67430e-11*a)),'seconds')},
+  ()=>{positive(b,'Distance');return result(a/b*180/Math.PI,'degrees')},
+  ()=>{positive(b,'Eyepiece focal length');return result(a/b,'magnification')},
+  ()=>{positive(a,'Parallax angle');return result(1/a,'parsecs')},
+  ()=>result(4*Math.PI*b*b*a,'W')
+][i]();
+case 22: return [
+  ()=>result(a*b,'N·m'),
+  ()=>result(a*2*Math.PI/60,'rad/s'),
+  ()=>result(.5*a*b*b,'J'),
+  ()=>{positive(b,'Area');return result(a/b,'Pa')},
+  ()=>{positive(b,'Original length');return result(a/b,'strain')},
+  ()=>{if(b===0)throw Error('Strain must not be zero.');return result(a/b,'Pa')},
+  ()=>{positive(b,'Area');return result(a/b,'Pa')},
+  ()=>{positive(c,'Input piston area');return result(a*b/c,'N')},
+  ()=>{if(b===0)throw Error('Input force must not be zero.');return result(a/b,'mechanical advantage')},
+  ()=>{if(b===0)throw Error('Input work must not be zero.');return result(a/b*100,'% efficiency')}
+][i]();
+case 23: return [
+  ()=>result(a*b*c/100,'W'),
+  ()=>result(a*b,'kWh/day'),
+  ()=>{positive(b,'Voltage');return result(a/b,'Ah')},
+  ()=>{positive(d,'Load');return result(a*(b/100)*(c/100)/d,'hours')},
+  ()=>result(.5*a*b*Math.pow(c,3)*d,'W'),
+  ()=>result(Math.PI*a*a,'m²'),
+  ()=>{positive(b,'Peak sun hours');return result(a/b,'kW')},
+  ()=>result(a*b,'kg CO2 avoided'),
+  ()=>{positive(b,'Charger power');return result(a/b,'hours')},
+  ()=>result(a*b,'cost')
+][i]();
+case 24: return [
+  ()=>{positive(b,'Property value');return result(a*12/b*100,'% gross yield')},
+  ()=>{positive(b,'Property value');return result(a/b*100,'% cap rate')},
+  ()=>{positive(b,'Cash invested');return result(a/b*100,'% cash-on-cash')},
+  ()=>{positive(b,'Floor area');return result(a/b,'price/sq ft')},
+  ()=>{positive(b,'Floor area');return result(a/b,'rent/sq ft')},
+  ()=>{positive(a,'Initial property value');positive(c,'Years');return result((Math.pow(b/a,1/c)-1)*100,'% CAGR')},
+  ()=>result(a*b/100,'down payment'),
+  ()=>{positive(b,'Property value');return result(a/b*100,'% LTV')},
+  ()=>{positive(b,'Debt service');return result(a/b,'DSCR')},
+  ()=>{positive(b,'Annual gross rent');return result(a/b,'GRM')}
+][i]();
+case 25: return [
+  ()=>{positive(d,'Divisor');return result(a*b*c/d,'kg volumetric weight')},
+  ()=>{positive(d,'Divisor');return result(a*b*c/d,'lb dimensional weight')},
+  ()=>{positive(b,'Container capacity');return result(a/b*100,'% utilization')},
+  ()=>result(a*b+c,'shipping cost'),
+  ()=>{positive(b,'Boxes per pallet');return result(Math.ceil(a/b),'pallets')},
+  ()=>result(a*b*c*d/1e6,'m³ total volume'),
+  ()=>result(a*b/100,'fuel surcharge'),
+  ()=>{positive(b,'Average speed');return result(a/b+c,'hours')},
+  ()=>{positive(b,'Average inventory');return result(a/b,'turns/year')},
+  ()=>result(a*b+c,'units reorder point')
+][i]();
+case 26: return [
+  ()=>{if(!Number.isInteger(a)||!Number.isInteger(b)||b<0||b>a||c<0||c>1)throw Error('Use integer trials, valid successes, and probability from 0 to 1.');return result(fact(a)/(fact(b)*fact(a-b))*Math.pow(c,b)*Math.pow(1-c,a-b),'probability')},
+  ()=>result(a*b+c*d,'expected value'),
+  ()=>{positive(b,'Mean');return result(a/b*100,'% CV')},
+  ()=>{positive(b,'Sample size');return result(a/Math.sqrt(b),'standard error')},
+  ()=>{positive(c,'Sample size');return result(a*b/Math.sqrt(c),'margin of error')},
+  ()=>{if(c<=0||c>=1)throw Error('Population proportion must be between 0 and 1.');positive(d,'Margin of error');return result(a*a*c*(1-c)/(d*d),'required sample size')},
+  ()=>{positive(c,'P(B)');return result(a*b/c,'posterior probability')},
+  ()=>{positive(b,'Total values');return result(a/b*100,'% percentile rank')},
+  ()=>{positive(c,'Standard deviation');return result((a-b)/c,'z-score')},
+  ()=>{if(!Number.isInteger(b)||b<0||b>170)throw Error('Event count must be an integer from 0 to 170.');positive(a,'Average event rate');return result(Math.exp(-a)*Math.pow(a,b)/fact(b),'probability')}
+][i]();
+case 27: return [
+  ()=>{positive(b,'Distance');return result(a/b,'min/km')},
+  ()=>{positive(b,'Time');return result(a/b,'km/h')},
+  ()=>result((a-504.9)/44.73,'ml/kg/min estimate'),
+  ()=>{const max=220-a;return result((max-b)*c/100+b,'bpm')},
+  ()=>result(a*(1+b/30),'kg estimated 1RM'),
+  ()=>result(a*3.5*b/200*c,'kcal'),
+  ()=>{positive(b,'Swim distance');return result(a/b*100,'seconds per 100 m')},
+  ()=>result(9.80665*a*a/8,'meters'),
+  ()=>{positive(a,'Height');positive(b,'Weight');return result(Math.sqrt(a*b/3600),'m²')},
+  ()=>{positive(b,'Time');return result(a/b,'km/h')}
+][i]();
+case 28: return [
+  ()=>result(a*b*c/10000,'% OEE'),
+  ()=>{positive(b,'Total units');return result(a/b*100,'% defects')},
+  ()=>{positive(b,'Total units');return result(a/b*100,'% first-pass yield')},
+  ()=>{positive(b,'Input units');return result(a/b*100,'% scrap')},
+  ()=>{positive(b,'Time');return result(a/b,'units/hour')},
+  ()=>{positive(b,'Units produced');return result(a/b,'seconds/unit')},
+  ()=>{positive(b,'Customer demand');return result(a/b,'minutes/unit')},
+  ()=>{positive(b,'Design capacity');return result(a/b*100,'% utilization')},
+  ()=>{positive(b,'Input material mass');return result(a/b*100,'% material yield')},
+  ()=>{positive(b,'Units produced');return result(a/b,'cost/unit')}
+][i]();
+case 29: return [
+  ()=>{positive(a,'Initial value');positive(c,'Years');return result((Math.pow(b/a,1/c)-1)*100,'% CAGR')},
+  ()=>{positive(b,'Share price');return result(a/b*100,'% dividend yield')},
+  ()=>{positive(b,'Shares outstanding');return result(a/b,'earnings/share')},
+  ()=>{if(b===0)throw Error('Earnings per share must not be zero.');return result(a/b,'P/E ratio')},
+  ()=>{if(b===0)throw Error('Investment cost must not be zero.');return result(a/b*100,'% ROI')},
+  ()=>{positive(b,'Annual cash flow');return result(a/b,'years to payback')},
+  ()=>result(a*Math.pow(1+b/100,c),'future value'),
+  ()=>result(a/Math.pow(1+b/100,c),'present value'),
+  ()=>result(((1+a/100)/(1+b/100)-1)*100,'% real return'),
+  ()=>{positive(a,'Annual interest rate');return result(72/a,'years to double')}
 ][i]();
 default:throw Error('Unknown calculator.');}}
 function fact(n){if(!Number.isInteger(n)||n<0||n>170)throw Error('Enter an integer from 0 to 170.');let x=1;for(let i=2;i<=n;i++)x*=i;return x}
