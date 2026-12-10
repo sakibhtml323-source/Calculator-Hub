@@ -37,7 +37,7 @@ test('finance and business formulas', () => {
   close(calc(25, {a:20,b:100}).value, 20);
 });
 test('salary and health formulas', () => {
-  close(calc(31, {a:20,b:40,c:52}).value, 41600);
+  close(calc(31, {a:20,b:40,c:52}).value, 41600);\n  close(calc(32, {a:20,b:40,c:52}).value, 41600);
   close(calc(33, {a:52000,b:40,c:52}).value, 25);
   close(calc(37, {a:52000,b:40,c:52,d:10}).value, 27.5);
   close(calc(41, {a:70,b:175}).value, 70 / 1.75 ** 2);
