@@ -47,7 +47,7 @@ const fieldDefs = [
 [['Distance (km)','Efficiency (km/L)','Fuel price per L'],['Distance (km)','Fuel used (L)'],['Distance (km)','Fuel cost','Other costs'],['Speed (km/h)','Time (hours)'],['Distance (km)','Time (hours)'],['Vehicle price','Down payment','Rate (%)','Months'],['Purchase price','Annual depreciation (%)','Years'],['Efficiency value','Unit (km/L, L/100km, mpg)'],['Distance (km)','Speed (km/h)'],['Fuel','Lodging','Tolls','Other']],
 [['Original servings','Desired servings','Ingredient amount'],['Value','From unit (tsp, tbsp, cup, ml)','To unit (tsp, tbsp, cup, ml)'],['Ingredient cost','Portions','Markup (%)'],['Calories per serving','Servings'],['Value','From (C/F)','To (C/F)'],['Amount A','Ratio A','Ratio B'],['Original portions','Desired portions','Amount'],['Food cost','Guests','Cost per guest'],['Value','From (g, ml, cup, oz)','To (g, ml, cup, oz)'],['Food purchased (kg)','Food discarded (kg)']],
 [['Area (m2)','Application rate (g/m2)'],['Area (m2)','Seeds per m2','Germination (%)'],['Bed width (m)','Plant spacing (m)'],['Length (m)','Width (m)'],['Area (m2)','Water depth (mm)','Efficiency (%)'],['Area (ha)','Yield per ha'],['Length (m)','Width (m)','Depth (m)'],['Area (m2)','Depth (cm)'],['Concentrate (ml)','Target dilution (1:n)'],['Yield (kg)','Selling price per kg','Costs']],
-[['Coefficient a','Coefficient b'],['Coefficient a','Coefficient b'],['a','b','c'],['Value','Base'],['Base','Exponent'],['Matrix A (2x2: a,b,c,d)','Matrix B (2x2: a,b,c,d)'],['Polynomial coefficients (descending powers)','x'],['Polynomial coefficients (descending powers)','Lower x','Upper x','Intervals'],['Angle (degrees)'],['Value']]
+[['Coefficient a','Coefficient b','Value x'],['Coefficient a','Coefficient b'],['a','b','c'],['Value','Base'],['Base','Exponent'],['Matrix A (2x2: a,b,c,d)','Matrix B (2x2: a,b,c,d)'],['Polynomial coefficients (descending powers)','x'],['Polynomial coefficients (descending powers)','Lower x','Upper x','Intervals'],['Angle (degrees)'],['Value']]
 ];
 const money=(n)=>Number.isFinite(n)?Number(n.toFixed(6)):n;
 const nums=s=>{const parts=String(s).split(',');if(!parts.length||parts.some(x=>!x.trim()))throw Error('Enter a comma-separated list of numbers without empty items.');const values=parts.map(x=>Number(x.trim()));if(values.some(x=>!Number.isFinite(x)))throw Error('Every list item must be a valid finite number.');return values};
@@ -110,11 +110,11 @@ case 4: return [
   ()=>result(a*b,'kcal/day estimate'),
   ()=>{positive(a,'Waist');positive(b,'Height');if(c!==0&&c!==1)throw Error('Sex must be 1 (male) or 0 (female).');return result((c===1?64:76)-20*(b/a),'RFM body-fat estimate (%)')},
   ()=>result(22*Math.pow(a/100,2),'kg at BMI 22'),
-  ()=>result(a*b,'kcal/day estimate'),
+  ()=>result(a*24*b,'kcal/day estimate'),
   ()=>result(a*b,'g/day'),
   ()=>result(a*b,'ml/day estimate'),
   ()=>{positive(b,'Height');return result(a/b,'waist/height ratio')},
-  ()=>result(a*b/100/4,'g protein; macro estimate')
+  ()=>{if(Math.abs(b+c+d-100)>1e-6)throw Error('Protein, carbohydrate, and fat percentages must total 100%.');return result('Protein '+money(a*b/400)+' g; carbs '+money(a*c/400)+' g; fat '+money(a*d/900)+' g','daily macros')}
 ][i]();
 case 5: return [
   ()=>{const birth=parseDate(v.aRaw),as=parseDate(v.bRaw);if(as<birth)throw Error('As-of date must not be before date of birth.');let years=as.getUTCFullYear()-birth.getUTCFullYear();if(as<new Date(Date.UTC(as.getUTCFullYear(),birth.getUTCMonth(),birth.getUTCDate())))years--;return result(years,'years')},
@@ -208,7 +208,7 @@ case 13: return [
   ()=>digital(v.aRaw,v.bRaw,2,v.cRaw),
   ()=>digital(v.aRaw,v.bRaw,16,v.cRaw),
   ()=>digital(v.aRaw,v.bRaw,8,v.cRaw),
-  ()=>{const s=v.aRaw;return result([...s].map(ch=>ch.codePointAt(0)).join(' '),'Unicode code points')},
+  ()=>{const s=String(v.aRaw||'');if([...s].some(ch=>ch.codePointAt(0)>127))throw Error('Enter ASCII characters only.');return result([...s].map(ch=>ch.charCodeAt(0)).join(' '),'ASCII codes')},
   ()=>subnet(v.aRaw,v.bRaw),
   ()=>subnet(v.aRaw,v.bRaw),
   ()=>{positive(b,'Time');return result(a*8/b,'Mbps')},
@@ -265,7 +265,7 @@ case 17: return [
   ()=>result(a*b-c,'net profit')
 ][i]();
 case 18: return [
-  ()=>{if(a===0)throw Error('Coefficient a must not be zero.');return result(-b/a,'x')},
+  ()=>result(a*c+b,'ax + b'),
   ()=>{if(a===0)throw Error('Coefficient a must not be zero.');return result(-b/a,'x')},
   ()=>{if(a===0)throw Error('Coefficient a must not be zero for a quadratic equation.');const disc=b*b-4*a*c;if(disc<0)throw Error('No real roots (discriminant is negative).');return result((-b+Math.sqrt(disc))/(2*a),'root 1; root 2 '+money((-b-Math.sqrt(disc))/(2*a)))},
   ()=>{positive(a,'Value');positive(b,'Logarithm base');if(b===1)throw Error('Logarithm base cannot equal 1.');return result(Math.log(a)/Math.log(b),'log base '+b)},

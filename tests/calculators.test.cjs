@@ -178,6 +178,53 @@ test('corrected formulas reject invalid divisors and impossible ranges', () => {
   assert.throws(() => calc(175, {a:10,b:10,c:0}), /Irrigation efficiency/);
 });
 
+
+test('all 200 calculators return usable result objects', () => {
+  const raw = {
+    8:{aRaw:'1,2,3'},51:{aRaw:'2000-01-01',bRaw:'2026-01-01'},
+    52:{aRaw:'2026-01-01',bRaw:'2026-01-11'},53:{aRaw:'2026-01-01',bRaw:'2026-01-11'},
+    56:{aRaw:'2026-12-31',bRaw:'2026-01-01'},57:{aRaw:'2024-02-29',bRaw:'2026'},
+    58:{aRaw:'2026-01-01',bRaw:'2026-01-10'},
+    61:{bRaw:'m',cRaw:'km'},62:{bRaw:'kg',cRaw:'g'},63:{bRaw:'C',cRaw:'F'},
+    64:{bRaw:'m2',cRaw:'ft2'},65:{bRaw:'L',cRaw:'ml'},66:{bRaw:'m/s',cRaw:'km/h'},
+    67:{bRaw:'Pa',cRaw:'kPa'},68:{bRaw:'J',cRaw:'kJ'},69:{bRaw:'W',cRaw:'kW'},70:{bRaw:'B',cRaw:'KB'},
+    81:{aRaw:'4,3',bRaw:'3,1'},91:{aRaw:'1,2,3'},92:{aRaw:'1,2,3'},93:{aRaw:'1,2,2'},
+    94:{aRaw:'1,2,3'},95:{aRaw:'1,2,3'},100:{aRaw:'1,2,3'},
+    129:{aRaw:'10,20,30'},130:{aRaw:'10,20,30'},
+    131:{aRaw:'101',bRaw:'11',cRaw:'+'},132:{aRaw:'A',bRaw:'1',cRaw:'+'},133:{aRaw:'10',bRaw:'7',cRaw:'+'},
+    134:{aRaw:'ABC'},135:{aRaw:'192.168.1.10',bRaw:'24'},136:{aRaw:'192.168.1.10',bRaw:'255.255.255.0'},
+    139:{bRaw:'MB'},158:{bRaw:'L/100km'},162:{bRaw:'cup',cRaw:'ml'},165:{bRaw:'C',cRaw:'F'},
+    169:{bRaw:'g',cRaw:'oz'},186:{aRaw:'1,2,3,4',bRaw:'5,6,7,8'},
+    187:{aRaw:'1,2',b:3},188:{aRaw:'1,0',b:0,c:2,d:10},196:{bRaw:'dog'}
+  };
+  const overrides = {
+    10:{a:1,b:10},31:{a:20,b:40,c:52},32:{a:20,b:40,c:52},33:{a:52000,b:40,c:52},
+    34:{a:20,b:40,c:5,d:1.5},35:{a:1000,b:10,c:50},37:{a:52000,b:40,c:52,d:10},
+    38:{a:52000,b:10,c:5},39:{a:9,b:17,c:1},41:{a:70,b:175},42:{a:70,b:175,c:30,d:1},
+    44:{a:90,b:180,c:1},45:{a:180,b:1},50:{a:2000,b:30,c:40,d:30},
+    71:{a:5,b:3,c:10,d:2},72:{a:4,b:5,c:2,d:10},73:{a:4,b:5,c:2},74:{a:10,b:50,c:10},
+    75:{a:10,b:.5,c:10},76:{a:10,b:1.2,c:10},77:{a:10,b:3,c:2},79:{a:10,b:2,c:10},
+    85:{a:80,b:40,c:90,d:60},87:{a:80,b:50,c:90,d:50},96:{a:1,b:4},97:{a:5,b:2},98:{a:5,b:2},
+    99:{a:10,b:5,c:2},102:{a:3,b:4,c:5},105:{a:6,b:4,c:2},106:{a:6,b:2},
+    113:{a:2,b:8,c:3},119:{a:2,b:3,c:9.8},121:{a:12,b:2,c:6},126:{a:1000,b:2,c:.1,d:30},
+    151:{a:300,b:10,c:120},152:{a:300,b:10},153:{a:300,b:500,c:100},154:{a:60,b:2},
+    155:{a:100,b:2},156:{a:12000,b:2000,c:5,d:100},157:{a:10000,b:10,c:2},
+    159:{a:100,b:50},160:{a:10,b:20,c:5,d:2},161:{a:2,b:4,c:3},163:{a:100,b:2,c:10},
+    166:{a:10,b:2,c:3},167:{a:2,b:4,c:3},168:{a:100,b:10,c:5},172:{a:10,b:100,c:80},
+    175:{a:10,b:10,c:80},177:{a:2,b:3,c:4},180:{a:100,b:2,c:50},
+    183:{a:1,b:-3,c:2},184:{a:10,b:2},185:{a:2,b:3},187:{aRaw:'1,2',b:3},
+    188:{aRaw:'1,0',b:0,c:2,d:10},191:{a:1000,b:200,c:4},194:{a:100,b:10,c:2},
+    200:{a:200,b:1000,c:100}
+  };
+  for(let id=1;id<=200;id++){
+    const input={a:10,b:2,c:3,d:4,...(raw[id]||{}),...(overrides[id]||{})};
+    const out=calc(id,input);
+    assert.ok(out&&Object.prototype.hasOwnProperty.call(out,'value'),'Missing result for calculator '+id);
+    if(typeof out.value==='number')assert.ok(Number.isFinite(out.value),'Non-finite result for calculator '+id);
+    else assert.equal(typeof out.value,'string','Unexpected result type for calculator '+id);
+  }
+});
+
 test('edge-case validation', () => {
   close(calc(9, {a:1.2345,b:2}).value, 1.23);
   assert.throws(() => calc(9, {a:1.2345,b:13}), /0 to 12/);
